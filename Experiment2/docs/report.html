@@ -189,8 +189,8 @@ th:first-child,td:first-child{padding-left:3mm}
 </section>
 <section class="page" data-section="03　文献检索">
   <h2>用中文描述研究方法，定位英文原文</h2>
-  <p class="lead">输入“扩散模型如何通过逐步去噪生成图像？”后，前两条结果依次是 DDPM 和 DDIM 论文。第一个片段来自 DDPM 的结论页，适合确认研究方向。若要核对采样公式，仍需查看方法部分。</p>
-  <figure><img src="screenshots/search.png" alt="智能搜索的论文结果"><figcaption><b>图 2</b>Lite 返回 DDPM 第 9 页和 DDIM 第 1 页等片段。命令行加上 <code>--files-only</code> 可只显示文件路径。</figcaption></figure>
+  <p class="lead">输入“扩散模型如何通过逐步去噪生成图像？”后，Lite 在这次复现中首先找到了 DDIM 的摘要，其次是 DDPM 的结论。两段原文可帮助确认研究方向，核对采样公式还需查看方法部分。</p>
+  <figure><img src="screenshots/search.png" alt="Lite 搜索扩散模型，返回 DDIM 和 DDPM"><figcaption><b>图 2</b>前两条结果来自 DDIM 第 1 页和 DDPM 第 9 页。命令行加上 <code>--files-only</code> 可只显示文件路径。</figcaption></figure>
   <div class="split">
     <div><div class="over">01 / RETRIEVAL</div><h3>先找片段，再按论文去重</h3><p>每页正文切成部分重叠的片段，并保留页码。系统用领域词表扩展可识别的中文术语。向量检索按相似度排序，BM25 则衡量题名和正文与查询词项的匹配程度。</p></div>
     <div><div class="over">02 / RANKING</div><h3>按名次融合两条结果</h3><p>倒数排名融合（RRF）结合两个榜单的名次。系统还会调整开头页的权重，降低参考文献列表中偶然匹配的影响。Pro 再将问题与候选片段成对输入交叉编码器进行精排。</p></div>
@@ -198,8 +198,8 @@ th:first-child,td:first-child{padding-left:3mm}
 </section>
 <section class="page" data-section="04　论文阅读">
   <h2>沿着证据回到论文中的具体一页</h2>
-  <p class="lead">选中一篇文献即可在阅读器旁提问。比较多篇论文时，系统分别检索各篇的相关片段，为回答保留不同来源，降低单篇论文占据全部上下文的风险。</p>
-  <figure><img src="screenshots/reader.png" alt="论文阅读器和问答面板"><figcaption><b>图 3</b>阅读器使用 PDF.js 呈现原件，支持翻页、缩放与文本选择。页码按 PDF 实际页序计算。</figcaption></figure>
+  <p class="lead">点击图 2 的第一条结果，阅读器打开 DDIM 第 1 页。右侧显示命中片段，左侧高亮对应的原文。摘要说明了 DDIM 与 DDPM 在训练和采样上的联系，可继续翻到方法部分查证细节。</p>
+  <figure><img src="screenshots/evidence.png" alt="DDIM 论文第 1 页的高亮原文和命中片段"><figcaption><b>图 3</b>阅读器使用 PDF.js 呈现原件，支持翻页、缩放与文本选择。页码按 PDF 实际页序计算。</figcaption></figure>
   <div class="split">
     <div><div class="over">01 / EVIDENCE</div><h3>两个模式如何利用证据</h3><p>Lite 列出原文及出处。Pro 把候选片段编号，连同问题交给生成模型，要求回答标明依据，并通过流式接口传回浏览器。</p></div>
     <div><div class="over">02 / REVIEW</div><h3>核对引用的含义</h3><p>用户可以从来源返回相应页，查看匹配的文本。系统会过滤越界的引用编号，但仍需检查段落本身是否支持回答中的结论。</p></div>
@@ -245,7 +245,7 @@ python main.py index_papers data/papers
 python main.py index_images data/images
 python main.py search_paper "扩散模型如何通过逐步去噪生成图像？"
 python main.py search_image "一列火车" -k 3 --files-only</pre>
-    <p class="fine" style="margin-top:2mm">三个模型约 1.7 GB。首次为 50 篇论文和 128 张图片建索引可能需要数十分钟，在 M2 上实测约 24 分钟。只体验搜索时，准备好模型后即可启动网页，<a href="https://github.com/ALLtheTimezyc/Multimodal-Machine-Learning#用自带文件试搜">导入两份报告和三张截图</a>。</p>
+    <p class="fine" style="margin-top:2mm">三个模型约 1.7 GB。在 M2 上为 50 篇论文和 128 张图片建索引，两次实测约 20 和 24 分钟，下载另计。只体验搜索时，准备好模型后即可启动网页，<a href="https://github.com/ALLtheTimezyc/Multimodal-Machine-Learning#用自带文件试搜">导入两份报告和三张截图</a>。</p>
   </div>
   <div class="section">
     <h3>预览单篇归档和批量整理</h3>

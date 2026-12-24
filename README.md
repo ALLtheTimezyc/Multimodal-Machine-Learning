@@ -191,7 +191,7 @@ python Experiment2/scripts/build_sample.py --root Experiment2/data/course --prof
 python main.py stats --root Experiment2/data/course
 ```
 
-第一行下载 [50 篇 arXiv 论文](Experiment2/scripts/papers.json) 和 COCO128 图片。第二行逐篇解析 PDF 并建立索引。**首次用 CPU 建完整索引请预留数十分钟**。在 M2、16 GB 内存且同时运行作业一的条件下，一次实测约 24 分钟，下载另计。`--tag` 只给还没有主题的论文填写分类建议，原件留在原处。
+第一行下载 [50 篇 arXiv 论文](Experiment2/scripts/papers.json) 和 COCO128 图片。第二行逐篇解析 PDF 并建立索引。**首次用 CPU 建完整索引请预留数十分钟**。在 M2、16 GB 内存且同时运行作业一的条件下，两次实测分别约 20 和 24 分钟，下载另计。`--tag` 只给还没有主题的论文填写分类建议，原件留在原处。
 
 第三行检查数量。完整导入后，`resources` 应有 `paper = 50` 和 `image = 128`，`indexed.lite` 应为 `178`。若只想体验检索，可以跳过这一步及完整样本下载，直接[用自带文件试搜](#用自带文件试搜)。
 
@@ -291,6 +291,7 @@ python -m pytest -q
 | 端口 8765 已被占用 | 运行 `python main.py serve --profile lite --port 8766`，改为打开 [127.0.0.1:8766](http://127.0.0.1:8766)。使用课程库时记得加上相同的 `--root`。 |
 | 导入后搜不到内容 | 用 `python main.py stats` 检查数量，确保导入、查询和网页使用同一个 `--root` 和模式。课程库用 `python main.py stats --root Experiment2/data/course`。切换资料库后刷新网页。 |
 | PDF 提示没有可提取的文本 | 纯扫描件需要先用 OCR 识别文字，导出能选中文字的 PDF 后再导入。 |
+| 建库时出现 `cmsOpenProfileFromMem failed` | 个别 PDF 的颜色配置可能触发此提示。先查看索引结束时的 `errors` 和 `stats`。本次课程库出现过该提示，50 篇论文和 128 张图片均已入库。若有失败记录，请按输出的文件名排查。 |
 | 网页提示目录不允许访问 | “导入目录”读取运行服务那台电脑上的路径，默认限于当前数据目录。要从个人电脑添加文件，请选“上传文件”。 |
 
 默认资料库位于 `Experiment2/data/`，其中 `library.sqlite3` 保存索引、笔记和整理记录，`models/` 保存模型。换用 `--root` 会切换资料库，模型缓存仍可复用。备份时请同时保留数据库和原始文件，外部移动过的文件需要重新导入。
