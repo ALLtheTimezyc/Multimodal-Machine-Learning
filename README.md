@@ -1,11 +1,11 @@
 # 多模态机器学习 · 课程作业
 
-作业一用 CLIP 检测并纠正图片标签，作业二用 Lumen 管理论文和图片。两份报告和实验结果都可以在线查看。**想在普通电脑上试用 Lumen，可以直接用中文搜索这两份报告。**
+作业一用 CLIP 检测并纠正图片标签。作业二的文献与图像管理助手 Lumen 提供两种运行模式，分别是 **Lite（普通电脑）** 和 **Pro（GPU 服务器）**。两份报告和实验结果都可以在线查看。
 
 | 作业 | 实验报告 | 可直接查看的结果 | 运行指南 |
 | --- | --- | --- | --- |
 | **[一 · 基于 CLIP 的噪声标签检测与纠正](Experiment1/)** | [PDF · 6 页](Experiment1/实验报告.pdf) | [50 条纠正记录](Experiment1/results.csv) · [样例图](Experiment1/examples.png) | [核验 CSV](#核验纠错结果) · [重新推理](#重新运行-clip) |
-| **[二 · Lumen 文献与图像管理助手](Experiment2/)** | [PDF · 22 页](Experiment2/docs/report.pdf) | [界面截图](Experiment2/docs/screenshots/) · [逐题评测](Experiment2/docs/metrics/) | [普通电脑启动](#启动-lumen-lite) · [单卡 Pro](#单卡-pro) |
+| **[二 · Lumen 文献与图像管理助手](Experiment2/)** | [PDF · 22 页](Experiment2/docs/report.pdf) | [界面截图](Experiment2/docs/screenshots/) · [逐题评测](Experiment2/docs/metrics/) | [启动 Lite](#启动-lumen-lite) · [部署 Pro](#单卡-pro) |
 
 [下载整个仓库](https://github.com/ALLtheTimezyc/Multimodal-Machine-Learning/archive/refs/heads/main.zip) · [用自带文件试搜](#用自带文件试搜) · [复现课程样本](#复现课程样本) · [六个命令](#六个课程命令) · [常见问题](#常见问题)
 
@@ -90,7 +90,14 @@ python Experiment1/code/verify.py Experiment1/data/experiment_1_infos.json Exper
 
 ## 作业二 · Lumen 文献与图像管理助手
 
-在普通电脑上，Lite 可以导入文献和图片、按主题整理文件、检索论文段落和页码、用文字或参考图找图片。研究助手会列出原文和出处。需要生成带引用的回答、对比多篇论文或向图片提问时，可使用 [Pro](#单卡-pro)。
+Lumen 提供 **Lite** 和 **Pro** 两种运行模式，均支持网页和命令行。**在普通电脑上完成全部六项课程任务，选择 Lite 即可。**
+
+| 运行模式 | 运行环境 | 主要功能 |
+| --- | --- | --- |
+| **[Lite 轻量模式](#启动-lumen-lite)** | 普通电脑，用 CPU 即可 | 导入论文、导入图片、单篇归档、批量整理、文献检索和以文搜图。可查看命中段落及原文页码，无需 GPU 或 API 密钥。 |
+| **[Pro 高性能模式](#单卡-pro)** | GPU 服务器，实测为单张 H100 80 GB | 包含全部六项功能，另支持带引用的论文问答、多篇论文对比、摘要生成、图片描述和视觉问答。 |
+
+第一次使用时，按下方步骤启动 Lite，再[用仓库自带的两份报告和三张截图试搜](#用自带文件试搜)。
 
 [![Lumen 工作台，展示导入课程样本后的资料库](Experiment2/docs/screenshots/home.png)](Experiment2/docs/screenshots/)
 
