@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-24",
+  "device": "NVIDIA H100 80GB HBM3",
+  "gpu_count": 1,
+  "shared": true,
+  "corpus": {
+    "papers": 50,
+    "pages": 1672,
+    "chunks": 6375,
+    "min_chunks": 34,
+    "max_chunks": 393,
+    "images": 128
+  },
+  "software": {
+    "python": "3.11",
+    "torch": "2.6.0+cu124",
+    "web_transformers": "4.57.6",
+    "vllm": "0.8.5.post1",
+    "llm_transformers": "4.51.3"
+  },
+  "generation_files": {
+    "sha256_checked": 25,
+    "weight_shards": 9,
+    "size_GB": 35.94,
+    "manifest": "scripts/qwen_files.json"
+  },
+  "text": {
+    "model": "Qwen3-32B-AWQ",
+    "backend": "vLLM V0",
+    "quantization": "awq_marlin",
+    "weight_bits": 4,
+    "dtype": "half",
+    "tensor_parallel_size": 1,
+    "enforce_eager": true,
+    "enable_thinking": false,
+    "max_model_len": 16384,
+    "max_num_seqs": 4,
+    "gpu_memory_utilization": 0.37,
+    "profile_GiB": {
+      "device": 79.11,
+      "budget": 29.27,
+      "weights": 18.15,
+      "non_torch": 0.15,
+      "activation_peak": 2.99,
+      "kv_cache": 7.98
+    },
+    "load_seconds": 74.51
+  },
+  "vision": {
+    "model": "Qwen2.5-VL-7B-Instruct",
+    "backend": "Transformers",
+    "dtype": "bfloat16"
+  },
+  "warm_snapshot_MiB": {
+    "server_time": "2026-12-24T18:06:34+08:00",
+    "method": "nvidia-smi after text, visual QA and both retrieval paths on the shared GPU. One observation, not a peak.",
+    "device_total": 81559,
+    "device_used": 71611,
+    "device_free": 9396,
+    "llm_process": 28430,
+    "web_process": 20092,
+    "lumen_processes": 48522
+  },
+  "first_request_ms": {
+    "note": "vLLM was running before both probes. Includes lazy loading in the application. Different questions from the timed sets.",
+    "paper": {
+      "first_ms": 17360.8,
+      "total_ms": 19081.0
+    },
+    "vision": {
+      "first_ms": 54043.7,
+      "total_ms": 54356.6
+    }
+  },
+  "timing": "Serial loopback HTTP. Timed runs in qa-dual.json and qa-3b.json include retrieval and generation through the final SSE event. No browser or SSH latency included."
+}

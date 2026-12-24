@@ -1,0 +1,960 @@
+{
+  "version": 1,
+  "date": "2026-12-24T09:52:31.211333+00:00",
+  "models": {
+    "text": "BAAI/bge-m3",
+    "image": "google/siglip2-base-patch16-224",
+    "llm": "Qwen2.5-VL-3B-Instruct"
+  },
+  "device": "cuda",
+  "papers": {
+    "count": 10,
+    "matches": 9,
+    "median_ms": 633.8,
+    "first_median_ms": 197.1,
+    "records": [
+      {
+        "question": "原始 Transformer 的基础模型使用多少个并行注意力头（attention heads）？ 用一句中文回答，并引用证据编号。",
+        "answer": "原始Transformer的基础模型使用了8个并行注意力头。[1]",
+        "first_ms": 379.7,
+        "total_ms": 748.4,
+        "evidence_files": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "evidence_pages": [
+          5,
+          3,
+          1,
+          10,
+          2,
+          2
+        ],
+        "cited_pages": [
+          5
+        ],
+        "paper": "1706.03762",
+        "match": true
+      },
+      {
+        "question": "BERT 的掩码语言模型随机选择每个序列中百分之多少的 WordPiece 进行预测？ 用一句中文回答，并引用证据编号。",
+        "answer": "BERT 的掩码语言模型随机选择每个序列中百分之十五的 WordPiece 进行预测。\n\n[5]",
+        "first_ms": 182.0,
+        "total_ms": 686.0,
+        "evidence_files": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "evidence_pages": [
+          4,
+          13,
+          13,
+          2,
+          1,
+          9
+        ],
+        "cited_pages": [
+          1
+        ],
+        "paper": "1810.04805",
+        "match": true
+      },
+      {
+        "question": "作者在 ImageNet 上评估的最深残差网络有多少层？ 用一句中文回答，并引用证据编号。",
+        "answer": "作者在 ImageNet 上评估的最深残差网络有152层。[2]",
+        "first_ms": 152.6,
+        "total_ms": 648.9,
+        "evidence_files": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "evidence_pages": [
+          2,
+          1,
+          5,
+          6,
+          1,
+          4
+        ],
+        "cited_pages": [
+          1
+        ],
+        "paper": "1512.03385",
+        "match": true
+      },
+      {
+        "question": "CLIP 预训练数据集包含多少对图像和文本？ 用一句中文回答，并引用证据编号。",
+        "answer": "CLIP 预训练数据集包含 400 亿对图像和文本。[1]",
+        "first_ms": 214.0,
+        "total_ms": 736.7,
+        "evidence_files": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "evidence_pages": [
+          2,
+          38,
+          20,
+          45,
+          7,
+          26
+        ],
+        "cited_pages": [
+          2
+        ],
+        "paper": "2103.00020",
+        "match": false
+      },
+      {
+        "question": "基础 YOLO 网络实时处理图片的帧率是多少？请排除 Fast YOLO。 用一句中文回答，并引用证据编号。",
+        "answer": "基础 YOLO 网络实时处理图片的帧率是 45 帧每秒。[1]",
+        "first_ms": 205.7,
+        "total_ms": 883.4,
+        "evidence_files": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "evidence_pages": [
+          1,
+          1,
+          1,
+          6,
+          6,
+          2
+        ],
+        "cited_pages": [
+          1
+        ],
+        "paper": "1506.02640",
+        "match": true
+      },
+      {
+        "question": "GAN 中参与极小极大博弈的两个网络分别是什么？ 用一句中文回答，并引用证据编号。",
+        "answer": "在极小极大博弈中，参与的两个网络是生成模型 G 和判别模型 D。[1]",
+        "first_ms": 116.3,
+        "total_ms": 618.6,
+        "evidence_files": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "evidence_pages": [
+          1,
+          5,
+          7,
+          2,
+          6,
+          3
+        ],
+        "cited_pages": [
+          1
+        ],
+        "paper": "1406.2661",
+        "match": true
+      },
+      {
+        "question": "SA-1B 数据集包含多少张图片？请按图片数量回答。 用一句中文回答，并引用证据编号。",
+        "answer": "SA-1B 数据集包含 11M 张图片。[1]",
+        "first_ms": 240.9,
+        "total_ms": 549.8,
+        "evidence_files": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "evidence_pages": [
+          7,
+          3,
+          7,
+          6,
+          2,
+          7
+        ],
+        "cited_pages": [
+          7
+        ],
+        "paper": "2304.02643",
+        "match": true
+      },
+      {
+        "question": "Soft Actor-Critic 的目标在期望回报以外，还最大化策略的哪个量？ 用一句中文回答，并引用证据编号。",
+        "answer": "Soft Actor-Critic 还最大化策略的熵。[1]",
+        "first_ms": 175.5,
+        "total_ms": 485.3,
+        "evidence_files": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "evidence_pages": [
+          3,
+          4,
+          3,
+          4,
+          3,
+          2
+        ],
+        "cited_pages": [
+          3
+        ],
+        "paper": "1801.01290",
+        "match": true
+      },
+      {
+        "question": "ViT 将图像拆成什么基本单位作为 Transformer 输入？ 用一句中文回答，并引用证据编号。",
+        "answer": "ViT 将图像拆分成固定大小的 patch 作为 Transformer 输入。\n\n[2]",
+        "first_ms": 188.6,
+        "total_ms": 616.6,
+        "evidence_files": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "evidence_pages": [
+          5,
+          3,
+          3,
+          2,
+          8,
+          7
+        ],
+        "cited_pages": [
+          3
+        ],
+        "paper": "2010.11929",
+        "match": true
+      },
+      {
+        "question": "PPO 的 clipped surrogate objective 对哪个比值做截断？ 用一句中文回答，并引用证据编号。",
+        "answer": "PPO 的 clipped surrogate objective 对概率比值做截断。[1]",
+        "first_ms": 208.2,
+        "total_ms": 598.6,
+        "evidence_files": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "evidence_pages": [
+          3,
+          3,
+          4,
+          1,
+          6,
+          5
+        ],
+        "cited_pages": [
+          3
+        ],
+        "paper": "1707.06347",
+        "match": true
+      }
+    ],
+    "with_citation": 10
+  },
+  "comparison": {
+    "papers": [
+      "2006.11239",
+      "2010.02502"
+    ],
+    "question": "DDPM 和 DDIM 的前向过程、采样方式有什么区别？每篇各用一句中文概括，并分别引用依据。",
+    "answer": "**DDPM 前向过程：**\nDDPM 的前向过程是通过扩散过程来生成图像，即从噪声到数据的过程。它需要模拟一个马尔可夫链进行大量步骤以产生样本。\n\n**DDIM 前向过程：**\nDDIM 的前向过程是通过隐式概率模型来生成图像，即从数据到噪声的过程。它不需要模拟马尔可夫链，而是通过迭代来加速生成过程。\n\n**DDPM 采样方式：**\nDDPM 在前向过程中，可以对任意时间步 t 进行采样，这在封闭形式中实现。具体公式为 \\( q(x_t | x_0) = N(x_t; \\sqrt{\\bar{\\alpha}_t} x_0, (\\bar{\\alpha}_t - 1) I) \\)，其中 \\( \\bar{\\alpha}_t = \\sum_{s=1}^{t} \\alpha_s \\)。\n\n**DDIM 采样方式：**\nDDIM 是通过隐式概率模型来生成图像，其采样方式与 DDPM 类似，但没有明确提到具体的采样公式。\n\n**差异总结：**\nDDPM 在前向过程中允许对任意时间步进行采样，而 DDIM 则通过隐式概率模型生成图像，不需要模拟马尔可夫链。DDPM 的采样方式涉及复杂的数学公式，而 DDIM 的采样方式则更为隐式。",
+    "first_ms": 306.0,
+    "total_ms": 7608.7,
+    "evidence_files": [
+      1,
+      2,
+      1,
+      2
+    ],
+    "evidence_pages": [
+      2,
+      7,
+      16,
+      1
+    ],
+    "cited_pages": []
+  },
+  "vision": {
+    "count": 40,
+    "matches": 39,
+    "median_ms": 221.1,
+    "first_median_ms": 187.2,
+    "records": [
+      {
+        "question": "这张图片中能看到自行车吗？只回答“是”或“否”。",
+        "answer": "否",
+        "first_ms": 404.8,
+        "total_ms": 445.3,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000064.jpg",
+        "expected": "否",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到自行车吗？只回答“是”或“否”。",
+        "answer": "是",
+        "first_ms": 159.4,
+        "total_ms": 182.1,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000074.jpg",
+        "expected": "是",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到汽车吗？只回答“是”或“否”。",
+        "answer": "是",
+        "first_ms": 129.3,
+        "total_ms": 148.1,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000064.jpg",
+        "expected": "是",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到汽车吗？只回答“是”或“否”。",
+        "answer": "否",
+        "first_ms": 220.4,
+        "total_ms": 237.1,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000073.jpg",
+        "expected": "否",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到摩托车吗？只回答“是”或“否”。",
+        "answer": "是",
+        "first_ms": 175.0,
+        "total_ms": 191.8,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000073.jpg",
+        "expected": "是",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到摩托车吗？只回答“是”或“否”。",
+        "answer": "否",
+        "first_ms": 158.6,
+        "total_ms": 175.1,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000081.jpg",
+        "expected": "否",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到飞机吗？只回答“是”或“否”。",
+        "answer": "是",
+        "first_ms": 205.4,
+        "total_ms": 231.5,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000081.jpg",
+        "expected": "是",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到飞机吗？只回答“是”或“否”。",
+        "answer": "否",
+        "first_ms": 171.1,
+        "total_ms": 192.5,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000260.jpg",
+        "expected": "否",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到公交车或大巴车吗？只回答“是”或“否”。",
+        "answer": "否",
+        "first_ms": 233.5,
+        "total_ms": 263.3,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000071.jpg",
+        "expected": "否",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到公交车或大巴车吗？只回答“是”或“否”。",
+        "answer": "是",
+        "first_ms": 159.4,
+        "total_ms": 174.8,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000260.jpg",
+        "expected": "是",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到火车吗？只回答“是”或“否”。",
+        "answer": "是",
+        "first_ms": 218.9,
+        "total_ms": 243.9,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000071.jpg",
+        "expected": "是",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到火车吗？只回答“是”或“否”。",
+        "answer": "否",
+        "first_ms": 205.0,
+        "total_ms": 223.5,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000400.jpg",
+        "expected": "否",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到船吗？只回答“是”或“否”。",
+        "answer": "否",
+        "first_ms": 239.5,
+        "total_ms": 258.8,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000257.jpg",
+        "expected": "否",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到船吗？只回答“是”或“否”。",
+        "answer": "是",
+        "first_ms": 219.3,
+        "total_ms": 236.4,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000400.jpg",
+        "expected": "是",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到交通信号灯吗？只回答“是”或“否”。",
+        "answer": "否",
+        "first_ms": 172.1,
+        "total_ms": 189.1,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000143.jpg",
+        "expected": "否",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到交通信号灯吗？只回答“是”或“否”。",
+        "answer": "是",
+        "first_ms": 170.9,
+        "total_ms": 186.5,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000257.jpg",
+        "expected": "是",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到鸟吗？只回答“是”或“否”。",
+        "answer": "是",
+        "first_ms": 179.2,
+        "total_ms": 194.9,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000143.jpg",
+        "expected": "是",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到鸟吗？只回答“是”或“否”。",
+        "answer": "否",
+        "first_ms": 235.3,
+        "total_ms": 260.2,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000443.jpg",
+        "expected": "否",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到猫吗？只回答“是”或“否”。",
+        "answer": "否",
+        "first_ms": 184.0,
+        "total_ms": 212.0,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000042.jpg",
+        "expected": "否",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到猫吗？只回答“是”或“否”。",
+        "answer": "是",
+        "first_ms": 106.2,
+        "total_ms": 122.1,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000443.jpg",
+        "expected": "是",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到狗吗？只回答“是”或“否”。",
+        "answer": "是",
+        "first_ms": 240.0,
+        "total_ms": 257.1,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000042.jpg",
+        "expected": "是",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到狗吗？只回答“是”或“否”。",
+        "answer": "否",
+        "first_ms": 175.6,
+        "total_ms": 193.2,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000049.jpg",
+        "expected": "否",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到马吗？只回答“是”或“否”。",
+        "answer": "是",
+        "first_ms": 231.0,
+        "total_ms": 247.3,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000049.jpg",
+        "expected": "是",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到马吗？只回答“是”或“否”。",
+        "answer": "否",
+        "first_ms": 166.8,
+        "total_ms": 182.4,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000061.jpg",
+        "expected": "否",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到大象吗？只回答“是”或“否”。",
+        "answer": "否",
+        "first_ms": 235.3,
+        "total_ms": 251.8,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000034.jpg",
+        "expected": "否",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到大象吗？只回答“是”或“否”。",
+        "answer": "是",
+        "first_ms": 187.8,
+        "total_ms": 206.7,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000061.jpg",
+        "expected": "是",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到斑马吗？只回答“是”或“否”。",
+        "answer": "否",
+        "first_ms": 236.7,
+        "total_ms": 253.8,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000025.jpg",
+        "expected": "否",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到斑马吗？只回答“是”或“否”。",
+        "answer": "是",
+        "first_ms": 202.9,
+        "total_ms": 221.8,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000034.jpg",
+        "expected": "是",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到长颈鹿吗？只回答“是”或“否”。",
+        "answer": "是",
+        "first_ms": 210.5,
+        "total_ms": 228.2,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000025.jpg",
+        "expected": "是",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到长颈鹿吗？只回答“是”或“否”。",
+        "answer": "否",
+        "first_ms": 170.8,
+        "total_ms": 188.0,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000036.jpg",
+        "expected": "否",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到伞吗？只回答“是”或“否”。",
+        "answer": "是",
+        "first_ms": 222.9,
+        "total_ms": 242.6,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000036.jpg",
+        "expected": "是",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到伞吗？只回答“是”或“否”。",
+        "answer": "否",
+        "first_ms": 198.0,
+        "total_ms": 240.1,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000415.jpg",
+        "expected": "否",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到网球拍吗？只回答“是”或“否”。",
+        "answer": "否",
+        "first_ms": 207.0,
+        "total_ms": 224.2,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000142.jpg",
+        "expected": "否",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到网球拍吗？只回答“是”或“否”。",
+        "answer": "是",
+        "first_ms": 166.2,
+        "total_ms": 187.0,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000415.jpg",
+        "expected": "是",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到香蕉吗？只回答“是”或“否”。",
+        "answer": "否",
+        "first_ms": 179.8,
+        "total_ms": 221.7,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000110.jpg",
+        "expected": "否",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到香蕉吗？只回答“是”或“否”。",
+        "answer": "是",
+        "first_ms": 135.3,
+        "total_ms": 169.1,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000142.jpg",
+        "expected": "是",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到披萨吗？只回答“是”或“否”。",
+        "answer": "是",
+        "first_ms": 152.3,
+        "total_ms": 170.8,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000110.jpg",
+        "expected": "是",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到披萨吗？只回答“是”或“否”。",
+        "answer": "否",
+        "first_ms": 232.8,
+        "total_ms": 251.9,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000133.jpg",
+        "expected": "否",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到玩具熊吗？只回答“是”或“否”。",
+        "answer": "否",
+        "first_ms": 76.9,
+        "total_ms": 94.3,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000074.jpg",
+        "expected": "否",
+        "match": true
+      },
+      {
+        "question": "这张图片中能看到玩具熊吗？只回答“是”或“否”。",
+        "answer": "否",
+        "first_ms": 186.7,
+        "total_ms": 220.4,
+        "evidence_files": [
+          1
+        ],
+        "evidence_pages": [
+          0
+        ],
+        "cited_pages": [],
+        "image": "000000000133.jpg",
+        "expected": "是",
+        "match": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+# CPU environment for the repository-level main.py (Experiment 2).
+# Install Experiment1/code/requirements.txt in a separate environment.
+-r Experiment2/requirements-lite.txt

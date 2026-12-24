@@ -1,0 +1,16 @@
+data/
+.env
+.venv/
+.cache/
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+node_modules/
+*.tsbuildinfo
+.pytest_cache/
+.wheels/
+.ruff_cache/
+tmp/
+
+.venv-pro/

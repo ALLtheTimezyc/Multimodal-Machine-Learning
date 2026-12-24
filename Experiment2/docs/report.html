@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen · 本地多模态文献与图像管理助手 · 实验二</title>
+<!-- 从仓库根目录运行 node docs/report.mjs 可用 docs/metrics 重新生成结果和 PDF。 -->
+<style>
+@page{size:A4 portrait;margin:0}
+*{box-sizing:border-box}
+:root{--ink:#19192e;--text:#32374c;--dim:#62677e;--rule:#dbdeeb;--purple:#5b43d0;--accent:#6d59dd;--teal:#087c76;--pale:#efedff;--mono:"SFMono-Regular",Menlo,Consolas,monospace}
+body{margin:0;background:#e8e8f0;color:var(--text);font:10.5pt/1.7 "Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{position:relative;width:210mm;height:296.8mm;margin:6mm auto;background:white;padding:15mm 17.5mm;break-after:page;box-shadow:0 6px 30px #20234720}
+.page:last-of-type{break-after:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;font-size:8.5pt;color:var(--dim);letter-spacing:.045em}
+header{padding-bottom:3.2mm;border-bottom:.27mm solid var(--rule)}
+header span:first-child{font-weight:650;color:var(--ink);letter-spacing:-.025em;font-size:12pt;display:flex;align-items:center;gap:2mm}
+header img{height:5.4mm}
+header small{font-size:8.5pt;letter-spacing:.13em}
+footer{position:absolute;left:17.5mm;right:17.5mm;bottom:11mm;padding-top:3.2mm;border-top:.27mm solid var(--rule);letter-spacing:.02em}
+footer b{font-size:9pt;color:var(--ink);font-weight:600}
+footer span:last-child{font-family:var(--mono);font-size:8.4pt}
+h1,h2,h3,p,figure,pre,ul{margin:0}
+h1,h2,h3,strong{color:var(--ink)}
+h2{font-size:22pt;line-height:1.33;font-weight:650;letter-spacing:-.028em;margin:8mm 0 2.8mm}
+h3{font-size:13pt;line-height:1.35;letter-spacing:-.01em;margin-bottom:2mm}
+p{line-break:strict;overflow-wrap:anywhere}
+.lead{font-size:11pt;line-height:1.68;color:#40445e}
+figure{margin:7mm -2mm 0}
+figure>img{width:100%;height:auto;display:block;border:.24mm solid var(--rule);border-radius:1.8mm}
+figcaption,.fine{font-size:9pt;line-height:1.55;color:var(--dim)}
+figcaption{margin:3.5mm 2mm 0}
+figcaption b,.over{color:var(--purple);font-weight:650;letter-spacing:.05em}
+figcaption b{padding-right:3mm}
+.over{font:600 8.6pt/1.3 var(--mono);letter-spacing:.08em;margin-bottom:2.3mm}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:9mm;margin-top:7mm;padding-top:5mm;border-top:1px solid var(--rule)}
+.split p{font-size:10.65pt;line-height:1.78}
+a{color:var(--purple);text-decoration:none}
+code{font:9.2pt var(--mono);color:#5341b7}
+pre{font:9.1pt/1.7 var(--mono);background:#24233e;color:#fcfcff;padding:4mm 5mm;border-radius:1.5mm;white-space:pre-wrap;overflow-wrap:anywhere}
+pre em{color:#b9b8e4;font-style:normal}
+table{border-collapse:collapse;width:100%;font-size:10pt;line-height:1.45;text-align:left}
+td,th{padding:2.6mm 2mm;border-bottom:.23mm solid var(--rule);vertical-align:middle}
+th{background:#f2f1fb;color:#4a4e69;font-weight:600}
+td:first-child{font-weight:550;color:var(--ink)}
+tr.pro td{background:#f2faf9}
+th:first-child,td:first-child{padding-left:3mm}
+.compact td,.compact th{padding:2mm 2.8mm}
+.numeric :is(td,th):not(:first-child){text-align:right}
+.section{margin-top:7mm}
+.note{margin-top:6mm;border-left:2.5px solid var(--accent);padding:0 0 0 4mm}
+.note p{font-size:10pt;line-height:1.65}
+.note h3{margin-bottom:1mm}
+.cover{isolation:isolate;overflow:hidden;background:linear-gradient(147deg,#fafaff,#eeeaff 51%,#edf5ff);padding:19mm}
+.cover:before{position:absolute;inset:0;background:radial-gradient(ellipse at 100% 58%,#c4ceff88 0%,transparent 55%);content:"";z-index:-2}
+.cover .top{display:flex;gap:3mm;align-items:center;color:#483ca6;font-weight:600;letter-spacing:.12em;font-size:10pt}
+.cover .top img{width:10mm}
+.cover .top span:last-child{margin-left:auto;font:9pt var(--mono);letter-spacing:.06em}
+.cover h1{font-size:79pt;font-family:"Helvetica Neue",Arial,sans-serif;letter-spacing:-.064em;line-height:1.13;margin:25mm 0 2mm;font-weight:650}
+.cover h2{font-size:23pt;letter-spacing:-.035em;margin:0 0 4mm}
+.cover .deck{color:#595574;font-size:12.4pt;letter-spacing:.05em}
+.sky{position:absolute;left:0;top:89mm;width:100%;height:157mm;z-index:-1}
+.cover .base{position:absolute;left:19mm;right:19mm;bottom:17mm;border-top:.25mm solid #b7b7d6;padding-top:5mm;display:grid;grid-template-columns:1.2fr 1.2fr 1fr}
+.cover .base b{display:block;font-weight:600;font-size:21pt;line-height:1.3;color:#2a275b}
+.cover .base div{color:#555877;font-size:10.3pt}
+.stack{margin-top:7mm;border-top:.5mm solid var(--purple)}
+.stack>div{display:grid;grid-template-columns:32mm 1fr;align-items:baseline;gap:3mm;padding:3.8mm 0;border-bottom:.25mm solid var(--rule)}
+.stack strong{font-size:11.2pt}
+.stack p{font-size:10pt}
+.bar{display:grid;grid-template-columns:27mm 1fr 21mm;align-items:center;gap:2mm;height:8mm;font-size:9.5pt;font-weight:550}
+.bar b{font-weight:600;text-align:right}
+.bar i{display:block;height:3.8mm;background:#eceef5}
+.bar u{display:block;height:100%;background:var(--accent)}
+.bar u.green{background:var(--teal)}
+.chart{padding:2mm 0}
+.dot{display:inline-block;height:2.7mm;width:2.7mm;background:var(--accent);border-radius:50%;margin:0 1.8mm 0 0}
+.dot.green{background:var(--teal);margin-left:5mm}
+.twins{display:grid;grid-template-columns:1fr 1fr;gap:7mm}
+.list{padding-left:5.5mm}
+.list li{margin:2.8mm 0;padding-left:1mm}
+.list li::marker{color:var(--purple);font-weight:700}
+.smalltext p{font-size:10pt}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:6mm;border-bottom:1px solid var(--rule);padding-bottom:5mm}
+.strip div{color:var(--dim);font-size:9.4pt;line-height:1.55}
+.strip b{display:block;color:var(--purple);font-size:18.5pt;line-height:1.45;letter-spacing:-.025em}
+.strip div:nth-child(2) b{color:var(--teal)}
+.formula{font-family:var(--mono);font-size:10.8pt;color:#4431a2;background:var(--pale);padding:3.3mm 4mm;margin-bottom:3mm;border-radius:1.5mm;text-align:center}
+.formula sub{font-size:8pt}
+.route{margin-top:7mm;text-align:center}
+.route-top,.route-bottom{padding:3mm 0;background:#24233e;color:#f7f8fc;border-radius:1.5mm;font-size:10pt;letter-spacing:.02em}
+.branches{display:grid;grid-template-columns:1fr 1fr;column-gap:4mm;margin:3mm 0}
+.branches>div{padding:4.5mm 3mm;background:#f0edff;color:#513fba;border-radius:1.7mm;line-height:1.45;font-size:10pt}
+.branches>div+div{background:#e4f7f4;color:#0a706b}
+.branches small{font:600 8pt var(--mono);letter-spacing:.08em}
+.branches h3{font-size:12.5pt;margin:1.8mm 0 1mm}
+.branches p{font-size:9.4pt}
+.branches>div>div{margin:3mm 1.5mm 0;padding:3mm 0 0;border-top:1px solid #8680b155;font-size:10pt;color:var(--ink)}
+.route-bottom{color:var(--ink);background:#edf0f6}
+.matrix th,.matrix td{text-align:center;font-size:9.5pt;padding:2.1mm}
+.matrix td.hit{background:#dcf2ea;font-weight:650;color:#086860}
+.matrix td.err{background:#feece3;color:#a04924}
+.matrix td.zero{color:#a5a9bd}
+.violet{color:var(--purple);font-weight:650}
+.seagreen{color:var(--teal);font-weight:650}
+.qgrid {margin-top:6mm}
+.qgrid td,.qgrid th{font-size:9.55pt;padding:1.9mm 2mm}
+.qgrid td:not(:first-child),.qgrid th:not(:first-child){text-align:center}
+.source-list{display:grid;grid-template-columns:38mm 1fr;gap:2.8mm 3mm;font-size:10pt;line-height:1.6}
+.source-list strong{font-weight:600}
+.cap{font-size:9.2pt;line-height:1.65;color:var(--dim);margin-top:3mm}
+.fig-small{margin-top:5mm}
+.fig-small img{max-height:111mm;object-fit:contain;border:none}
+.toc{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;padding-top:3.8mm;border-top:.25mm solid var(--rule);margin-top:5mm}
+.toc a{font-size:9.6pt;font-weight:550}
+.toc a b{font:600 8.7pt var(--mono);margin-right:1.2mm;color:var(--dim)}
+.mem{display:flex;overflow:hidden;margin:3mm 0;border-radius:1.6mm}
+.mem span{padding:3mm 0;text-align:center;color:white;font-size:10pt}
+.mem span:nth-child(1){background:#6853cc}
+.mem span:nth-child(2){background:#167f7a}
+.mem span:nth-child(3){background:#b1b8cd;color:#252837}
+.mem span:nth-child(4){background:#e7e9f2;color:#343652}
+.calcs{margin-top:4mm;display:grid;grid-template-columns:1fr 1fr;gap:4mm 7mm}
+.calcs h3{font-size:11.6pt}
+.calcs p{font-size:10pt}
+.bluebox{margin-top:5mm;background:#f3f1fc;border-radius:1.5mm;padding:4mm 4.5mm;font-size:10pt;line-height:1.7}
+.details td,.details th{padding:2.4mm 2.5mm;font-size:9.65pt}
+@media print{body{background:#fff}.page{margin:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<section class="page cover">
+  <div class="top"><img src="../frontend/public/mark.svg" alt="">实验二 · 课程实验报告<span>EXPERIMENT 02</span></div>
+  <h1>Lumen</h1>
+  <h2>本地多模态文献与图像管理助手</h2>
+  <p class="deck">跨语言检索、自动归档与单卡双模型问答实验</p>
+  <svg class="sky" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sun" x1=".2" y1="0" x2=".45" y2="1"><stop stop-color="#ffeabb"/><stop offset=".55" stop-color="#ffb199"/><stop offset="1" stop-color="#ff9ec4" stop-opacity=".3"/></linearGradient>
+      <radialGradient id="halo"><stop stop-color="#fda67f" stop-opacity=".42"/><stop offset="1" stop-color="#ffbd96" stop-opacity="0"/></radialGradient>
+      <linearGradient id="thread"><stop stop-color="#8a7fe3"/><stop offset=".46" stop-color="#674ce0"/><stop offset="1" stop-color="#467de7"/></linearGradient>
+      <path id="star" d="M0 -10 Q0 0 10 0 Q0 0 0 10 Q0 0 -10 0 Q0 0 0 -10"/>
+      <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="0" cy="0" r="1.65" fill="#7964dd" opacity=".4"/></pattern>
+    </defs>
+    <rect x="312" y="48" width="580" height="315" fill="url(#dots)"/>
+    <circle cx="573" cy="228" r="220" fill="url(#halo)"/>
+    <circle cx="573" cy="228" r="113" fill="url(#sun)"/>
+    <g transform="rotate(-24,550,232)" fill="none" opacity=".43" stroke="#836acc" stroke-width=".8">
+      <ellipse cx="550" cy="232" rx="251" ry="81"/><ellipse cx="550" cy="232" rx="312" ry="118"/>
+    </g>
+    <g fill="#6c59d9"><use href="#star" transform="translate(328 160) scale(1.45)"/><use href="#star" transform="translate(197 278)"/><use href="#star" transform="translate(741 79)"/><circle cx="683" cy="126" r="4"/></g>
+    <g id="waves" fill="none" stroke="url(#thread)" stroke-width="1"/>
+    <g fill="#fff"><use href="#star" transform="translate(469 211) scale(1.6)"/><use href="#star" transform="translate(692 292) scale(1.25)"/><use href="#star" transform="translate(316 438)"/></g>
+  </svg>
+  <div class="base"><div><b>50</b>篇研究论文</div><div><b>128</b>张 COCO 测试图片</div><div><b>Lite / Pro</b>两种运行模式</div></div>
+</section>
+<section class="page" data-section="01　实验概览">
+  <h2>从研究问题找到本地资料</h2>
+  <p class="lead">当检索者只记得论文讨论的方法，或照片中的物体时，能否用一句中文找回目标文件？本实验用同一个工作区管理英文论文与场景图片，考察检索、阅读和归档三个环节。</p>
+  <figure><img src="screenshots/home.png" alt="应用工作台"><figcaption><b>图 1</b>工作台汇总已导入的资料、最近浏览的论文和研究方向，顶部搜索框接受文字与图片。</figcaption></figure>
+  <div class="split">
+    <div><div class="over">01 / WORKFLOW</div><h3>同一份资料，两种入口</h3><p>浏览器适合阅读、预览分类和核对证据。命令行可重复导入、搜索和归档，便于在另一台电脑上复现作业要求的六项操作。</p></div>
+    <div><div class="over">02 / EVALUATION</div><h3>如何判断搜索是否有用</h3><p><!--overview-->在 20 道文献题中，Lite 有 20 道在前五条内找到参考论文，Pro 有 20 道。图像检索与归档的逐项结果见第 11 页。<!--/overview--></p></div>
+  </div>
+  <nav class="toc"><a href="#p9"><b>09</b> 六项操作</a><a href="#p10"><b>10</b> 检索评测</a><a href="#p13"><b>13</b> 单卡双模型</a><a href="#p16"><b>16</b> 问答核验</a></nav>
+</section>
+<section class="page" data-section="02　系统设计">
+  <h2>两种运行模式共享一个资料库</h2>
+  <p class="lead">普通电脑在本地完成六项核心操作。GPU 服务器可以换用更大的编码器和重排序器，并通过生成模型提供文献问答与图片理解。两种模式分别保存向量，共用文件与元数据。</p>
+  <div class="stack">
+    <div><strong>使用入口</strong><p>React 与 TypeScript 构建网页，FastAPI 提供接口。命令行从 <code>main.py</code> 直接调用同一套 Python 业务逻辑。</p></div>
+    <div><strong>内容提取</strong><p>PyMuPDF 按页提取论文文本。Pillow 校正图片方向、转换色彩空间。文件内容摘要用于检查重复导入。</p></div>
+    <div><strong>建立索引</strong><p>编码器将文本或图像映射到单位向量。SQLite 保存文件信息、片段、页码和向量，查询时按运行模式读入 NumPy 矩阵。</p></div>
+    <div><strong>检索与呈现</strong><p>在各自的向量空间内以点积计算余弦相似度，论文检索额外结合词项匹配。用户可从命中结果打开原件或发起问答。</p></div>
+  </div>
+  <div class="section">
+    <h3>实验配置</h3>
+    <table class="compact">
+      <tr><th>组件</th><th>Lite</th><th>Pro</th></tr>
+      <tr><td>运行设备</td><td>Mac CPU</td><td>H100 80 GB × 1 · Python 3.11</td></tr>
+      <tr><td>推理框架</td><td>PyTorch 2.9.1</td><td>PyTorch 2.6 · CUDA 12.4</td></tr>
+      <tr><td>文献编码</td><td>multilingual-e5-small</td><td>BGE-M3</td></tr>
+      <tr><td>图文编码</td><td>多语言 CLIP · ViT-B/32</td><td>SigLIP 2 · Base 16/224</td></tr>
+      <tr><td>精排</td><td>保留融合排序</td><td>bge-reranker-v2-m3</td></tr>
+      <tr><td>研究助手</td><td>返回原文证据</td><td>Qwen3-32B-AWQ + Qwen2.5-VL-7B</td></tr>
+    </table>
+  </div>
+  <div class="note"><h3>为什么采用精确检索</h3><p>课程数据规模较小，逐个计算相似度便于核对结果，部署时无需独立的向量数据库。代价是随着索引增大，每次查询需要计算的向量也会增多。</p></div>
+  <p class="fine" style="margin-top:5mm">两套环境各通过 44 项离线自动化测试，覆盖命令行、HTTP 接口和文件操作。离线测试用替代模型验证流程。另在 Mac CPU 与单张 H100 上运行真实模型和命令行，评测与复核见第 10 至 21 页。</p>
+</section>
+<section class="page" data-section="03　文献检索">
+  <h2>用中文描述研究方法，定位英文原文</h2>
+  <p class="lead">输入“扩散模型如何通过逐步去噪生成图像？”后，前两条结果依次是 DDPM 和 DDIM 论文。第一个片段来自 DDPM 的结论页，适合确认研究方向。若要核对采样公式，仍需查看方法部分。</p>
+  <figure><img src="screenshots/search.png" alt="智能搜索的论文结果"><figcaption><b>图 2</b>Lite 返回 DDPM 第 9 页和 DDIM 第 1 页等片段。命令行加上 <code>--files-only</code> 可只显示文件路径。</figcaption></figure>
+  <div class="split">
+    <div><div class="over">01 / RETRIEVAL</div><h3>先找片段，再按论文去重</h3><p>每页正文切成部分重叠的片段，并保留页码。系统用领域词表扩展可识别的中文术语。向量检索按相似度排序，BM25 则衡量题名和正文与查询词项的匹配程度。</p></div>
+    <div><div class="over">02 / RANKING</div><h3>按名次融合两条结果</h3><p>倒数排名融合（RRF）结合两个榜单的名次。系统还会调整开头页的权重，降低参考文献列表中偶然匹配的影响。Pro 再将问题与候选片段成对输入交叉编码器进行精排。</p></div>
+  </div>
+</section>
+<section class="page" data-section="04　论文阅读">
+  <h2>沿着证据回到论文中的具体一页</h2>
+  <p class="lead">选中一篇文献即可在阅读器旁提问。比较多篇论文时，系统分别检索各篇的相关片段，为回答保留不同来源，降低单篇论文占据全部上下文的风险。</p>
+  <figure><img src="screenshots/reader.png" alt="论文阅读器和问答面板"><figcaption><b>图 3</b>阅读器使用 PDF.js 呈现原件，支持翻页、缩放与文本选择。页码按 PDF 实际页序计算。</figcaption></figure>
+  <div class="split">
+    <div><div class="over">01 / EVIDENCE</div><h3>两个模式如何利用证据</h3><p>Lite 列出原文及出处。Pro 把候选片段编号，连同问题交给生成模型，要求回答标明依据，并通过流式接口传回浏览器。</p></div>
+    <div><div class="over">02 / REVIEW</div><h3>核对引用的含义</h3><p>用户可以从来源返回相应页，查看匹配的文本。系统会过滤越界的引用编号，但仍需检查段落本身是否支持回答中的结论。</p></div>
+  </div>
+</section>
+<section class="page" data-section="05　图像检索">
+  <h2>按画面内容检索本地照片</h2>
+  <p class="lead">COCO128 的文件名基本由编号组成。“一辆公交车”这类查询需要模型对齐文字与图像内容。系统将文字和照片编码到同一图文空间，返回相似度最高的图片。</p>
+  <figure><img src="screenshots/image-search.png" alt="文字检索公交车的图片结果"><figcaption><b>图 4</b>前三张照片都有巴士，第四张出现了船只。排名靠前的结果也可能含有与描述不符的场景。</figcaption></figure>
+  <div class="split">
+    <div><div class="over">01 / ENCODING</div><h3>图文向量怎样相互匹配</h3><p>Lite 使用多语言文本编码器及其投影层，将描述映射到 CLIP 图像空间。Pro 使用 SigLIP 2 的图文编码器，两种模式都以余弦相似度排序。</p></div>
+    <div><div class="over">02 / TEST DATA</div><h3>将检索和评分分开</h3><p>索引只读取训练图片目录里的 JPEG。评测时才从原始压缩包读取目标类别标注，用它检查前五张结果中是否出现所描述的物体。</p></div>
+  </div>
+</section>
+<section class="page" data-section="06　文件整理">
+  <h2>先核对分类依据，再把论文移入目录</h2>
+  <p class="lead">用户可以选择单篇或多篇论文，自行输入研究主题。系统结合标题、摘要的语义相似度和领域术语匹配情况，展示推荐方向及依据。用户可在移动前逐条修正归档位置。</p>
+  <figure><img src="screenshots/organize.png" alt="智能整理页面与分类预览"><figcaption><b>图 5</b>归档操作发生在运行服务的设备上。先预览分类，再确认移动，必要时可撤销上次整理。</figcaption></figure>
+  <div class="split">
+    <div><div class="over">01 / CONFIDENCE</div><h3>优先检查相近的主题</h3><p>图中《World Models》在强化学习与生成模型间的综合分差仅为 0.005，系统提示低置信度。这一提示用于安排复核顺序，不能当作正确概率。</p></div>
+    <div><div class="over">02 / FILE SAFETY</div><h3>移动时保护原件</h3><p>执行前重新检查文件内容，目标重名时另选文件名。系统同步更新路径和操作记录。撤销若遇到原位置已被占用，会停止并提示用户。</p></div>
+  </div>
+</section>
+<section class="page" data-section="07　关联阅读">
+  <h2>从一篇论文发现可比较的研究</h2>
+  <p class="lead">当用户已找到一篇相关文章，却不知道下一步该搜什么时，可以打开文献关联网络。选择一个节点后，右侧列出相近的研究，并提供原文阅读与比较入口。</p>
+  <figure><img src="screenshots/graph.png" alt="论文语义关联网络"><figcaption><b>图 6</b>颜色对应主题，连线标识相似文献。节点位置由布局算法决定，不能据此推断发表顺序或影响力。</figcaption></figure>
+  <div class="split">
+    <div><div class="over">01 / NEIGHBORS</div><h3>连线如何形成</h3><p>系统平均每篇论文的片段向量，再进行归一化。每篇论文选择相似度最高的两篇邻居，并把双方重复选择的连接合并为一条无向边。</p></div>
+    <div><div class="over">02 / INTERPRETATION</div><h3>怎样使用相邻论文</h3><p>可以先比较两篇论文的研究对象、方法和实验设置，再回到原文判断相关性。连线只反映内容相似程度，引用关系需要另查参考文献。</p></div>
+  </div>
+</section>
+<section class="page" data-section="08　操作与复现">
+  <h2>用命令行复现六项核心操作</h2>
+  <p class="lead">在项目根目录执行下列命令。首次下载依赖、模型和样本时需要联网。复现 CPU 实验时，将环境变量 <code>LUMEN_DEVICE</code> 设为 <code>cpu</code>。</p>
+  <div class="section">
+    <h3>准备环境，导入并检索资料</h3>
+    <pre>python -m pip install -r requirements-lite.txt
+python main.py setup --profile lite
+python main.py download_data
+python main.py index_papers data/papers
+python main.py index_images data/images
+python main.py search_paper "扩散模型如何通过逐步去噪生成图像？"
+python main.py search_image "一辆公交车"</pre>
+  </div>
+  <div class="section">
+    <h3>演示单篇归档和批量整理</h3>
+    <pre>python main.py add_paper demo/paper.pdf --topics "CV,NLP,RL"
+python main.py organize_papers demo/batch --topics "CV,NLP,RL" --dry-run
+python main.py organize_papers demo/batch --topics "CV,NLP,RL"
+python main.py undo</pre>
+    <p class="fine" style="margin-top:2mm">请替换示例中的单文件与目录路径，使用尚未入库的文件。除预览外，归档命令会移动文件。最后一条命令仅撤销最近一次已记录的整理。</p>
+  </div>
+  <figure style="display:grid;grid-template-columns:111mm 1fr;align-items:center;gap:5mm;margin:5mm 0 0">
+    <img src="screenshots/archive.png" alt="四篇测试副本归档、检索和撤销后的运行输出节选">
+    <figcaption style="margin:0"><b>图 7　命令行实测节选</b><br><br>四篇测试副本分别归入四个主题。再次检索“图像识别的残差网络”时，返回新路径 <code>inbox/CV/ResNet.pdf</code>。撤销后四个文件均回到原处。</figcaption>
+  </figure>
+  <div class="note">
+    <h3>打开网页与复现评测</h3>
+    <p>运行 <code>python main.py serve</code> 后，浏览器访问 <code>http://127.0.0.1:8765</code>。另开终端执行 <code>python main.py benchmark --profile lite --strategy all</code> 进行评测。</p>
+  </div>
+</section>
+<section class="page" data-section="09　文献检索实验">
+  <h2>四种策略能找回多少篇目标论文？</h2>
+  <p class="lead" id="paper-design"><!--paper-design-->在 50 篇已索引的课程论文中，用 20 个中英文问题检索指定论文。每题指定一篇或多篇代表作，按文件去重后保留前五名。Lite 的默认检索与 RRF 相同，Pro 默认增加精排。<!--/paper-design--></p>
+  <div class="section">
+    <h3>前五条结果的命中率</h3>
+    <p class="fine"><span class="dot"></span>Lite · Mac CPU <span class="dot green"></span>Pro · H100　　横条表示前五条中至少命中一篇参考论文的问题比例。</p>
+    <div class="chart twins"><!--bars--><div><div class="bar"><span>BM25</span><i><u class="" style="width:40%"></u></i><b>40.0%</b></div><div class="bar"><span>向量</span><i><u class="" style="width:90%"></u></i><b>90.0%</b></div><div class="bar"><span>RRF</span><i><u class="" style="width:100%"></u></i><b>100.0%</b></div><div class="bar"><span>默认检索</span><i><u class="" style="width:100%"></u></i><b>100.0%</b></div></div><div><div class="bar"><span>BM25</span><i><u class="green" style="width:40%"></u></i><b>40.0%</b></div><div class="bar"><span>向量</span><i><u class="green" style="width:100%"></u></i><b>100.0%</b></div><div class="bar"><span>RRF</span><i><u class="green" style="width:100%"></u></i><b>100.0%</b></div><div class="bar"><span>默认检索</span><i><u class="green" style="width:100%"></u></i><b>100.0%</b></div></div><!--/bars--></div>
+  </div>
+  <div class="section">
+    <h3>排序质量和检索时间</h3>
+    <table class="numeric compact">
+      <thead><tr><th>模式与策略</th><th>命中题数</th><th>Recall@5</th><th>MRR@5</th><th>中位耗时 / ms</th></tr></thead>
+      <tbody><!--paper-table--><tr class=""><td>Lite · BM25</td><td>8 / 20</td><td>37.5%</td><td>0.375</td><td>14.7</td></tr><tr class=""><td>Lite · 向量</td><td>18 / 20</td><td>82.5%</td><td>0.675</td><td>11.9</td></tr><tr class=""><td>Lite · RRF</td><td>20 / 20</td><td>97.5%</td><td>1.000</td><td>26.7</td></tr><tr class=""><td>Lite · 默认检索</td><td>20 / 20</td><td>97.5%</td><td>1.000</td><td>25.7</td></tr><tr class="pro"><td>Pro · BM25</td><td>8 / 20</td><td>37.5%</td><td>0.375</td><td>28.8</td></tr><tr class="pro"><td>Pro · 向量</td><td>20 / 20</td><td>97.5%</td><td>0.967</td><td>20.8</td></tr><tr class="pro"><td>Pro · RRF</td><td>20 / 20</td><td>95.0%</td><td>1.000</td><td>41.4</td></tr><tr class="pro"><td>Pro · 默认检索</td><td>20 / 20</td><td>95.0%</td><td>0.913</td><td>105.1</td></tr><!--/paper-table--></tbody>
+    </table>
+    <p class="fine" style="margin-top:3mm">Recall@5 按题计算覆盖的参考论文比例后取平均。MRR@5 取首个正确排名的倒数再平均，未命中记零。耗时取每种策略首题以外的中位数，受硬件与缓存影响。</p>
+  </div>
+  <div class="note"><h3>精排改变了哪些结果？</h3><p><!--rerank-->以 Pro 的 RRF 为基准，加入精排后，首个参考结果的名次有 3 题下降、17 题不变。未进入前五的情况合并处理。平均倒数排名从 1.000 变为 0.913。<!--/rerank--></p></div>
+</section>
+<section class="page" data-section="10　图片与分类实验">
+  <h2>图文匹配和六类论文归档的表现</h2>
+  <p class="lead"><!--image-design-->图像任务在 128 张 COCO128 图片上比较 20 道有正例的对象描述题。只要前五张结果中有一张带对应类别标注，这道题就计为命中。分类任务则要求每篇论文仅选一个主题。<!--/image-design--></p>
+  <div class="section">
+    <h3>图文检索</h3>
+    <table class="numeric">
+      <thead><tr><th>图文模型</th><th>命中题数</th><th>Hit@5</th><th>Recall@5</th><th>MRR@5</th></tr></thead>
+      <tbody><!--image-table--><tr class=""><td>Lite · CLIP</td><td>20 / 20</td><td>100.0%</td><td>75.0%</td><td>0.860</td></tr><tr class="pro"><td>Pro · SigLIP 2</td><td>20 / 20</td><td>100.0%</td><td>80.8%</td><td>0.942</td></tr><!--/image-table--></tbody>
+    </table>
+    <p class="fine" style="margin-top:2.8mm"><!--image-case-->以“a photograph of a car”为例，库中有 12 张图片带相应标注，Pro 前五张中有 3 张符合。正例多于五张时，即便返回的图片都正确，召回率也会低于 100%。<!--/image-case--></p>
+  </div>
+  <div class="section">
+    <h3>论文单标签分类</h3>
+    <p style="margin-bottom:3mm"><!--classification-design-->按课程论文的主要研究方向人工指定参考标签。Lite 根据语义和术语匹配主题，Pro 本次还启用了生成模型复核候选主题。<!--/classification-design--></p>
+    <table class="numeric compact">
+      <thead><tr><th>研究方向</th><th>参考篇数</th><th>Lite F1</th><th>Pro F1</th></tr></thead>
+      <tbody><!--classification-table--><tr class=""><td>计算机视觉</td><td>10</td><td>0.900</td><td>1.000</td></tr><tr class=""><td>自然语言处理</td><td>10</td><td>0.900</td><td>0.889</td></tr><tr class=""><td>多模态学习</td><td>10</td><td>0.842</td><td>0.857</td></tr><tr class=""><td>生成模型</td><td>10</td><td>0.952</td><td>0.909</td></tr><tr class=""><td>强化学习</td><td>4</td><td>0.889</td><td>0.750</td></tr><tr class=""><td>具身智能</td><td>6</td><td>0.909</td><td>0.909</td></tr><tr class="pro"><td>宏平均 F1</td><td>各类等权</td><td>0.899</td><td>0.886</td></tr><tr class="pro"><td>总准确率</td><td>50</td><td>90.0%</td><td>90.0%</td></tr><!--/classification-table--></tbody>
+    </table>
+    <p class="fine" style="margin-top:2.8mm">F1 综合精确率和召回率。宏平均给每一类相同权重。准确率按全部论文中预测和参考方向一致的比例计算。参考标签仅用于本实验，跨领域论文可能有多种合理归法。</p>
+  </div>
+  <div class="note"><h3>一个需要人工复核的例子</h3><p><!--classification-case-->论文 World Models 的参考标签为强化学习，Pro 选择了生成模型。这类分歧需要结合论文的研究任务复核，归档时可由用户改写推荐方向。<!--/classification-case--></p></div>
+</section>
+<section class="page" data-section="11　检索方法与语料审计">
+  <h2>从 1,672 页原文到 6,375 条证据</h2>
+  <p class="lead">检索单位是一段原文，评测单位是一份文件。两者之间需要保留文件标识和页码，才能从同一篇论文的多个命中片段回到唯一原件。</p>
+  <div class="strip"><div><b>50 / 50</b>匹配 arXiv 编号的论文</div><div><b>128 / 128</b>匹配 COCO 文件名的图片</div><div><b>34 – 393</b>每篇论文的片段数范围</div></div>
+  <div class="section"><h3>原件怎样进入索引</h3>
+    <table class="compact">
+      <tr><th style="width:27%">阶段</th><th>实现与约束</th></tr>
+      <tr><td>解析与分块</td><td>逐页读取 PDF 文本块，合并断词并压缩空白。每段最多 175 个切分单元，相邻段重叠 24 个，段落不跨页。中文按字切分，西文按非空白串切分，长串每 32 个字符再断开。</td></tr>
+      <tr><td>向量与持久化</td><td>模型输入最多 512 个子词。Lite 采用掩码均值池化，Pro 取首个位置的向量。以 FP32 保存归一化特征，维度分别为 384 和 1,024，按模式、文件标识及片段序号联合存储。</td></tr>
+      <tr><td>去重与溯源</td><td>文件大小和修改时间用于快速跳过，内容摘要用于去重。每个片段保留从 1 起计的 PDF 页码，回答时引用的是本轮临时编号。</td></tr>
+    </table>
+  </div>
+  <div class="section"><h3>一次检索的评分过程</h3>
+    <div class="formula">RRF(d) = 1 / (35 + r<sub>向量</sub>) + 0.7 / (35 + r<sub>词项</sub>)</div>
+    <p>先计算查询向量与片段向量的点积。命中中英术语表时，原查询与扩展查询的向量分别赋权 0.38 和 0.62，合并后重新归一化。BM25 只保留正分结果。两榜名次从 0 起算，缺席词项榜时第二项为零。</p>
+    <p style="margin-top:3mm">在前 180 个融合候选中，疑似参考文献段的分数乘 0.48，其他位于前三页的段落乘 1.10。查询与标题完全匹配时再乘 1.25。默认 Pro 检索前五篇论文时，最多取 24 个候选片段，每篇最多两个。交叉编码器重新评分后按文件去重，保留首个命中页。</p>
+  </div>
+  <div class="note"><h3>怎样解读前五名</h3><p>Hit@5 记录是否至少命中一项，Recall@5 计算检出的参考项占全部参考项的比例，MRR@5 取首个正确名次的倒数后求均值。MRR 的排名从 1 起算，未命中时得零。单篇热门论文反复出现不会重复计分。</p></div>
+</section>
+<section class="page" data-section="12　单卡推理架构">
+  <h2>一张 H100 如何处理两类问答</h2>
+  <p class="lead">服务器只向两个应用进程暴露同一张 H100。文献问答调用本机 vLLM，图片问答由视觉模型处理。普通检索不调用生成模型，Lite 也没有远程依赖。</p>
+  <div class="route">
+    <div class="route-top">浏览器 / CLI　→　Lumen 应用　→　根据所选资料分流</div>
+    <div class="branches">
+      <div><small>01　TEXT</small><h3>Qwen3-32B-AWQ</h3><p>文献问答、比较、摘要、主题复核</p><div>论文片段与编号<br>↓<br>vLLM · AWQ Marlin · 4 bit<br>↓<br>中文回答与可跳转引用</div></div>
+      <div><small>02　VISION</small><h3>Qwen2.5-VL-7B-Instruct</h3><p>图片描述、视觉问答</p><div>图像像素与问题<br>↓<br>Transformers · BF16<br>↓<br>对图片内容的直接回答</div></div>
+    </div>
+    <div class="route-bottom">检索与定位　　BGE-M3　 /　 BGE Reranker v2 M3　 /　 SigLIP 2</div>
+  </div>
+  <div class="section"><h3>文本分支为什么独立运行</h3><p>应用使用 Transformers 4.57.6。vLLM 0.8.5.post1 单独安装在使用 Transformers 4.51.3 的环境，二者共享同一套 CUDA 版 PyTorch。这样可以分别固定依赖，并让文本模型跨请求常驻。模型接口只监听回环地址。32B 权重采用 4 位 AWQ，计算使用 FP16，为 7B 的 BF16 权重、检索模型和推理缓存保留空间。</p></div>
+  <div class="section"><h3>如何避免模型被误用</h3><p>启动脚本先检查文本端点返回的模型标识。请求携带模型名并关闭思考输出，回答使用流式传输。视觉问答直接读取所选图片，校正方向、转为 RGB 并缩小至最长边 1,024 像素。单次最多选择三张，图片和论文分开提问。</p></div>
+  <div class="note"><h3>本地运行与复现</h3><p>两套生成模型共 25 个推理文件，按清单逐项校验大小和 SHA-256，总计 35.94 GB。公开仓库保留清单和下载程序。实际推理不需要商业 API 密钥。</p></div>
+</section>
+<section class="page" data-section="13　显存与时延">
+  <h2>双模型常驻后占用多少显存？</h2>
+  <p class="lead">在共享 H100 上完成论文问答、图片问答及两类搜索后，记录两项服务各自的进程显存。设备上还有其他任务，整卡已用显存不能全部算给 Lumen。</p>
+  <div class="strip"><div><b>47.38 GiB</b>两个服务合计占用</div><div><b>9.18 GiB</b>采样时整卡剩余</div><div><b>16,384</b>文本上下文上限 / token</div></div>
+  <div class="section">
+    <h3>预热完成后的显存分布</h3>
+    <div class="mem"><span style="flex:28430">vLLM　27.76</span><span style="flex:20092">应用　19.62</span><span style="flex:23089">其他　22.55</span><span style="flex:9396">9.18</span></div>
+    <p class="fine">单位为 GiB。按设备已用与空闲之和绘制。浅灰为剩余空间。两个进程分别为 28,430 MiB 和 20,092 MiB。其他占用按设备已用值扣除这两个进程计算。这是一次采样，无法代表峰值或计算单元利用率。</p>
+  </div>
+  <div class="section">
+    <h3>vLLM 启动时怎样划分 29.27 GiB 预算</h3>
+    <p>文本进程设置 0.37 的显存预算比例，单卡张量并行度为 1。加载权重约耗时 74.51 秒。启动日志中权重为 18.15 GiB，非 PyTorch 分配为 0.15 GiB，激活峰值为 2.99 GiB，余下 7.98 GiB 用于缓存注意力的键和值。服务允许调度至多 4 条序列，实际承载量受长度限制。</p>
+  </div>
+  <div class="section">
+    <h3>服务器本机串行请求的耗时中位数</h3>
+    <table class="compact numeric"><thead><tr><th>任务 / 模型</th><th>样本</th><th>首次输出 / ms</th><th>完成 / ms</th></tr></thead><tbody><!--latency--><tr class=""><td>论文短答 · 3B</td><td>10</td><td>197.1</td><td>633.8</td></tr><tr class="pro"><td>论文短答 · 32B</td><td>10</td><td>722.8</td><td>1588.2</td></tr><tr class=""><td>图片判断 · 3B</td><td>40</td><td>187.2</td><td>221.1</td></tr><tr class="pro"><td>图片判断 · 7B</td><td>40</td><td>196.6</td><td>214.6</td></tr><!--/latency--></tbody></table>
+    <p class="cap">从发出请求开始，分别计至首个非空文本片段和流结束。包含取证或图像处理，未计 SSH 转发与页面绘制。论文回答较长，图片题只答一个字，两类任务的时间不宜直接比较。</p>
+  </div>
+  <div class="note"><h3>为何第一次会慢很多</h3><p>vLLM 就绪后，应用首道文献题用时 19.08 秒，首道图片题用时 54.36 秒，包含按需加载。两次预热问题不同于表中的正式题目。上表描述服务预热后的体验，未测试多人并发。</p></div>
+</section>
+<section class="page" data-section="14　归档对照实验">
+  <h2>复核 50 篇论文，增加了几次正确归档？</h2>
+  <p class="lead">先按语义与术语匹配排序。开启复核后，将前四个候选主题、标题和摘要开头交给语言模型。仅当返回的 JSON 含有候选主题，才采纳它的决定。本次 32B 的 50 次输出均有效。</p>
+  <div class="section">
+    <h3>保持六个候选主题与参考标签不变</h3>
+    <table class="numeric compact"><thead><tr><th>配置</th><th>正确数</th><th>准确率</th><th>宏 F1</th><th>耗时 / s</th></tr></thead><tbody><!--ablation--><tr class=""><td>Lite · E5 与术语</td><td>45 / 50</td><td>90.0%</td><td>0.899</td><td>2.09</td></tr><tr class=""><td>Pro · BGE 与术语</td><td>43 / 50</td><td>86.0%</td><td>0.866</td><td>19.90</td></tr><tr class=""><td>Pro · 3B 复核</td><td>41 / 50</td><td>82.0%</td><td>0.819</td><td>97.86</td></tr><tr class="pro"><td>Pro · 32B 复核</td><td>45 / 50</td><td>90.0%</td><td>0.886</td><td>95.37</td></tr><!--/ablation--></tbody></table>
+    <p class="cap">耗时是分类环节的总墙钟时间。仅用 BGE 的对照在新进程中单独运行，含模型初始化。其余运行可能复用编码器。各行反映实际运行条件，不能据此计算生成模型的纯推理加速比。</p>
+  </div>
+  <div class="section">
+    <h3>32B 复核后的混淆矩阵</h3>
+    <table class="matrix"><thead><tr><th>参考 ↓　预测 →</th><th>视觉</th><th>语言</th><th>多模态</th><th>生成</th><th>强化</th><th>具身</th></tr></thead><tbody><!--confusion--><tr><td>计算机视觉</td><td class="hit">10</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td></tr><tr><td>自然语言处理</td><td class="zero">0</td><td class="hit">8</td><td class="err">1</td><td class="zero">0</td><td class="err">1</td><td class="zero">0</td></tr><tr><td>多模态学习</td><td class="zero">0</td><td class="zero">0</td><td class="hit">9</td><td class="err">1</td><td class="zero">0</td><td class="zero">0</td></tr><tr><td>生成模型</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="hit">10</td><td class="zero">0</td><td class="zero">0</td></tr><tr><td>强化学习</td><td class="zero">0</td><td class="zero">0</td><td class="zero">0</td><td class="err">1</td><td class="hit">3</td><td class="zero">0</td></tr><tr><td>具身智能</td><td class="zero">0</td><td class="zero">0</td><td class="err">1</td><td class="zero">0</td><td class="zero">0</td><td class="hit">5</td></tr><!--/confusion--></tbody></table>
+    <p class="cap">绿色为正确篇数，橙色为误分篇数。强化学习共有四篇参考论文，World Models 被归入生成模型，DeepSeek-R1 又从语言类被归入强化学习。该类精确率和召回率均为 3/4。</p>
+  </div>
+  <div class="note"><h3>从 3B 换到 32B，净增四篇</h3><p>新配置改对了 Transformer、Mask R-CNN、CLIP、Florence-2 和 DINOv3，又把原本正确的 GPT-4 技术报告从多模态改为生成模型。相对关闭复核的 Pro，净增两篇。Lite 也答对 45 篇，两个模式只有两篇共同错分。</p></div>
+</section>
+<section class="page" data-section="15　单篇问答与引文">
+  <h2>答案中的数字能在引用页找到吗？</h2>
+  <p class="lead">选定论文后问一个事实问题。评分分两轮，先用固定规则检查答案要点，再打开回答实际引用的 PDF 页，核对该页能否直接支持结论。十道题均未向模型提供参考答案。</p>
+  <div class="strip"><div><b><!--fact-->9 → 10<!--/fact--></b>核心要点命中 / 10</div><div><b><!--support-->8 → 10<!--/support--></b>引文支持核心要点 / 10</div><div><b><!--cited-->10 → 10<!--/cited--></b>含有效引用编号 / 10</div></div>
+  <table class="qgrid"><thead><tr><th>论文</th><th>核对内容</th><th>3B 引用页</th><th>32B 引用页</th></tr></thead><tbody><!--citation-grid--><tr class=""><td><a href="https://arxiv.org/pdf/1706.03762#page=5">Transformer</a></td><td>基础模型有 8 个注意力头</td><td><span style="color:#086860">5</span></td><td><span style="color:#086860">5</span></td></tr><tr class=""><td><a href="https://arxiv.org/pdf/1810.04805#page=4">BERT</a></td><td>随机选择 15% 的子词</td><td><span style="color:#b64620">1　未通过</span></td><td><span style="color:#086860">4</span></td></tr><tr class=""><td><a href="https://arxiv.org/pdf/1512.03385#page=1">ResNet</a></td><td>最深网络为 152 层</td><td><span style="color:#086860">1</span></td><td><span style="color:#086860">1</span></td></tr><tr class=""><td><a href="https://arxiv.org/pdf/2103.00020#page=2">CLIP</a></td><td>4 亿对图像与文本</td><td><span style="color:#b64620">2　未通过</span></td><td><span style="color:#086860">2</span></td></tr><tr class=""><td><a href="https://arxiv.org/pdf/1506.02640#page=1">YOLO</a></td><td>基础网络为 45 帧/秒</td><td><span style="color:#086860">1</span></td><td><span style="color:#086860">1</span></td></tr><tr class=""><td><a href="https://arxiv.org/pdf/1406.2661#page=1">GAN</a></td><td>生成模型与判别模型</td><td><span style="color:#086860">1</span></td><td><span style="color:#086860">1</span></td></tr><tr class=""><td><a href="https://arxiv.org/pdf/2304.02643#page=7">SAM</a></td><td>SA-1B 有 1,100 万张图</td><td><span style="color:#086860">7</span></td><td><span style="color:#086860">7</span></td></tr><tr class=""><td><a href="https://arxiv.org/pdf/1801.01290#page=3">SAC</a></td><td>最大化策略熵</td><td><span style="color:#086860">3</span></td><td><span style="color:#086860">3</span></td></tr><tr class=""><td><a href="https://arxiv.org/pdf/2010.11929#page=3">ViT</a></td><td>固定大小的图像块</td><td><span style="color:#086860">3</span></td><td><span style="color:#086860">3</span></td></tr><tr class=""><td><a href="https://arxiv.org/pdf/1707.06347#page=3">PPO</a></td><td>新旧策略的概率比</td><td><span style="color:#086860">3</span></td><td><span style="color:#086860">3</span></td></tr><!--/citation-grid--></tbody></table>
+  <p class="cap">点击论文名可查看 arXiv 原文。页码按实际 PDF 页序。橙色表示该页不足以支持回答。检查以回答中的具体要点为准，模型返回的候选页列表不计为正文引用。</p>
+  <div class="calcs">
+    <div><h3>页码正确，数量级错误</h3><p>CLIP 第 2 页给出 400 million 对图文数据。两个模型均指向该页，3B 回答 400 亿，放大了 100 倍。32B 换算为 4 亿。</p></div>
+    <div><h3>数值正确，页码错误</h3><p>两者都回答 BERT 随机选择 15% 的子词。3B 指向的首页没有给出比例，32B 指向的第 4 页才有直接说明。</p></div>
+  </div>
+  <div class="note"><p>这组题只验证选定论文后的短事实提取。要点匹配可能漏掉同义说法，也可能接受含有矛盾内容的句子。本次逐页复核没有独立盲评，不能据此宣称所有回答都可靠。</p></div>
+</section>
+<section class="page" data-section="16　多篇论文比较">
+  <h2>DDPM 与 DDIM 的差别，模型说准了吗？</h2>
+  <p class="lead">固定选择这两篇论文，询问前向过程与采样方式。新旧服务返回相同的四个候选位置，依次为第一篇第 2 页、第二篇第 7 页、第一篇第 16 页和第二篇第 1 页。</p>
+  <figure class="fig-small"><img src="screenshots/pro-comparison.png" alt="32B 比较两篇扩散论文并生成页码来源"><figcaption><b>图 8</b>Pro 实测。32B 在正文中引用两篇论文。点击编号可以进入阅读器。下方四项是候选片段，实际回答只引用了前两项。</figcaption></figure>
+  <div class="calcs">
+    <div><h3>第一处差别是方向</h3><p>旧模型把 DDPM 前向过程写成从噪声到数据，且没有在正文中引用。<a href="https://arxiv.org/pdf/2006.11239#page=2">DDPM 第 2 页</a>将前向过程定义为逐步加噪的马尔可夫链。32B 说明了加噪和反向去噪的方向。</p></div>
+    <div><h3>第二处差别是过程的定义</h3><p>32B 把 DDIM 概括为“采样方式是非马尔可夫的”。<a href="https://arxiv.org/pdf/2010.02502#page=7">所引第 7 页</a>给出不同步数下的实验结果。要理解非马尔可夫的含义，还需回到论文构造前向过程的部分。</p></div>
+  </div>
+  <div class="bluebox"><b>结合原文的修正</b>　DDIM 构造了一族可沿用同一训练目标的非马尔可夫前向过程。反向生成可选择较短的时间步序列，η 取 0 时，从给定初始噪声出发的更新是确定的。参见 <a href="https://arxiv.org/pdf/2010.02502#page=4">DDIM 第 4 页</a>、<a href="https://arxiv.org/pdf/2010.02502#page=5">式（12）</a>与<a href="https://arxiv.org/pdf/2010.02502#page=6">第 6 页</a>。本题单独分析，不计入前页十题。</div>
+</section>
+<section class="page" data-section="17　视觉问答">
+  <h2>从检索一张图到判断图中有什么</h2>
+  <p class="lead">检索要求从 128 张图片中排出相关结果。这里先指定一张图，再让视觉模型判断某类物体是否出现。正确率只反映这项二元判断，开放式描述单独展示。</p>
+  <figure class="fig-small"><img src="screenshots/pro-vision.png" alt="视觉模型展示长颈鹿照片并描述场景"><figcaption><b>图 9</b>照片 000000000025。7B 识别出了长颈鹿，并推测它在吃树叶。单帧可看到它的头靠近树枝，动作细节仍需核实。这条描述不计分。</figcaption></figure>
+  <div class="section" style="margin-top:4mm">
+    <h3>在相同图片与问题上比较</h3>
+    <table class="numeric compact"><thead><tr><th>模型</th><th>有目标</th><th>无该类标注</th><th>合计</th><th>正确率</th></tr></thead><tbody><!--vision-grid--><tr class=""><td>Qwen2.5-VL-3B</td><td>19 / 20</td><td>20 / 20</td><td>39 / 40</td><td>97.5%</td></tr><tr class="pro"><td>Qwen2.5-VL-7B</td><td>20 / 20</td><td>20 / 20</td><td>40 / 40</td><td>100.0%</td></tr><!--/vision-grid--></tbody></table>
+    <p class="cap">为 20 个物体类别各选文件名最靠前的带标注图片，再从同一组图片中循环选一张没有该类标注的图片。共 20 张不同照片，40 个问题。去掉首尾空白及句末标点后，答案须与“是”或“否”一致。</p>
+  </div>
+  <div class="note"><h3>唯一改变的是玩具熊一题</h3><p>照片 000000000133 的标注含有玩具熊，3B 回答“否”，7B 回答“是”。这组题复用照片，且缺少类别标注的图片仍可能包含相应物体。不能把一题之差推广到开放式视觉理解。</p></div>
+</section>
+<section class="page" data-section="18　重排序误差分析">
+  <h2>命中率相同，为什么还要检查排名？</h2>
+  <p class="lead">把 Pro 的融合排序作为对照，仅改变是否启用重排序器。在 20 个问题中，两者都能在前五名找到参考论文，平均召回率也同为 95%。逐题比较时却能看到明显差异。</p>
+  <div class="strip"><div><b>3 / 20</b>首个命中名次下降</div><div><b>17 / 20</b>首个命中名次不变</div><div><b>+63.75 ms</b>预热后两组中位数之差</div></div>
+  <div class="section">
+    <h3>四道发生关键变化的问题</h3>
+    <table class="details"><thead><tr><th>查询主题</th><th>参考论文</th><th>首个名次</th><th>前五覆盖数</th></tr></thead>
+      <tbody><!--ranking--><tr class=""><td>实时与端到端目标检测</td><td>DETR、YOLO</td><td>1 → 4</td><td>2/2 → 1/2</td></tr><tr class=""><td>图文对与零样本分类</td><td>CLIP</td><td>1 → 2</td><td>1/1 → 1/1</td></tr><tr class=""><td>潜空间扩散</td><td>LDM</td><td>1 → 2</td><td>1/1 → 1/1</td></tr><tr class=""><td>联合预训练与图片描述</td><td>BLIP、BLIP-2</td><td>1 → 1</td><td>1/2 → 2/2</td></tr><!--/ranking--></tbody></table>
+    <p class="cap">箭头左侧为 RRF，右侧为增加精排后的结果。前五覆盖数按参考论文集合计算。两道双目标题各增加或减少一篇，因此平均召回率的变化相互抵消。</p>
+  </div>
+  <div class="section">
+    <h3>还原目标检测问题的前五个结果</h3>
+    <p class="fine" style="margin-bottom:3mm">Which papers address real-time or end-to-end object detection?</p>
+    <table class="details"><thead><tr><th>策略</th><th>第 1 名</th><th>第 2 名</th><th>第 3 名</th><th>第 4 名</th><th>第 5 名</th></tr></thead>
+      <tr><td>RRF</td><td class="seagreen">DETR</td><td class="seagreen">YOLO</td><td>SAM 3</td><td>Mask R-CNN</td><td>DINOv3</td></tr>
+      <tr><td>精排</td><td>SAM 3</td><td>ViT</td><td>SAM</td><td class="seagreen">DETR</td><td>Florence-2</td></tr>
+    </table>
+    <p style="margin-top:3mm">精排把一些也讨论视觉识别的文章移到前面。课程参考答案指定 DETR 与 YOLO。此题的倒数排名从 1 降至 0.25，召回率从 100% 降至 50%。这两个指标只按指定答案计分，无法涵盖所有值得阅读的论文。</p>
+  </div>
+  <div class="note"><h3>检索与生成应分开归因</h3><p>旧版与新版 Pro 使用相同的检索模型，重新运行后文献及图片的汇总排名指标均保持一致。双模型带来的变化主要体现在阅读后的回答和归档复核。若要选择默认检索策略，下一步应冻结配置后用独立问题集比较。</p></div>
+</section>
+<section class="page" data-section="19　单卡部署与复现">
+  <h2>在同一张 GPU 上重跑 Pro 实验</h2>
+  <p class="lead">以下步骤假设已按仓库 README 安装应用环境与独立的 vLLM 推理环境。使用 Linux、Python 3.11 和 CUDA 版 PyTorch。准备空资料库，两个终端使用同一张已分配的 GPU。</p>
+  <div class="section">
+    <h3>1　准备三个检索模型与两个生成模型</h3>
+    <pre>python main.py setup --profile pro
+python scripts/prepare_qwen.py
+python scripts/prepare_qwen.py --verify
+python main.py download_data
+python scripts/build_sample.py --profile pro</pre>
+    <p class="cap">检索权重约 6.1 GB，生成权重及配置约 35.94 GB。另需为 Python 依赖、下载缓存、资料和索引预留磁盘。已有对应索引时可以跳过资料导入。</p>
+  </div>
+  <div class="section">
+    <h3>2　终端 A 启动文本模型，终端 B 评测检索与归档</h3>
+    <pre><em># A　保持运行</em>
+bash scripts/h100.sh llm
+<em># B　等待本机模型列表就绪</em>
+curl -fsS http://127.0.0.1:18766/v1/models
+bash scripts/h100.sh benchmark --strategy all --out data/pro.json
+LUMEN_AI_CLASSIFY=0 bash scripts/h100.sh benchmark \
+  --only classify --out data/pro-vector.json</pre>
+    <p class="cap">先完成命令行评测再启动网页，避免重复加载检索模型。若调度器已设置单卡可见，沿用其分配。多张卡可见时，先在两个终端中指定同一个 LUMEN_GPU。</p>
+  </div>
+  <div class="section">
+    <h3>3　终端 B 启动网页，在终端 C 运行问答评测</h3>
+    <pre>bash scripts/h100.sh web
+<em># C　各做一次论文和图片问答预热后执行</em>
+python scripts/benchmark_qa.py --port 18765 --out data/qa-dual.json</pre>
+    <p class="cap">问答脚本与网页使用同一流式接口。在网页偏好设置核对模型名称。文本端点仅供本机调用，远程演示只需通过 SSH 转发 18765 端口。</p>
+  </div>
+  <div class="note"><p>本次实测采用宿主机上的独立环境。Docker Compose 为可选部署示例，尚未进行容器实测。普通电脑的六项操作见第 9 页。</p></div>
+</section>
+<section class="page" data-section="20　验收与证据清单">
+  <h2>如何复核一次完整实验</h2>
+  <p class="lead">离线测试检查程序行为。真实模型实验记录检索结果、回答与页码。最后通过浏览器打开证据，验证从回答回到原始文件的操作。三类检查共同覆盖核心操作。</p>
+  <div class="section">
+    <h3>验收顺序</h3>
+    <table class="details">
+      <tr><th style="width:25%">检查对象</th><th>复核操作与本次结果</th></tr>
+      <tr><td>程序行为</td><td>运行 <code>python -m pytest -q</code>。本机与服务器各通过 44 项检查。使用临时文件和模型替身，覆盖越界路径、重复导入、移动撤销、双模型分流、无效复核及 Lite 隔离。</td></tr>
+      <tr><td>索引和数据</td><td>确认 50 篇文献和 128 张图片均已入库，检查 missing 与 skipped 记录。标签仅供评分。确认 Pro 复核计数为 50，避免把格式错误后的原始排序当作模型判断。</td></tr>
+      <tr><td>网页交互</td><td>两套服务分别通过检索、阅读、分类预览和移动端布局检查。Pro 额外验证模型标识、照片提问、双选论文比较和引用跳转。预览测试不提交文件移动。</td></tr>
+      <tr><td>异常表现</td><td>用 Lite 读取相同问题应返回原文证据。Pro 的文本服务未就绪或标识不符时，单卡启动脚本会终止。问答脚本遇到流中断、空回答或证据文件不匹配时会报错。</td></tr>
+    </table>
+  </div>
+  <div class="section">
+    <h3>可点击的复核材料</h3>
+    <div class="source-list">
+      <strong>代码与环境</strong><div><a href="https://github.com/ALLtheTimezyc/Multimodal-Machine-Learning/tree/main/Experiment2">Lumen 仓库</a>　·　<a href="https://github.com/ALLtheTimezyc/Multimodal-Machine-Learning/blob/main/Experiment2/scripts/h100.sh">单卡脚本</a>　·　<a href="https://github.com/ALLtheTimezyc/Multimodal-Machine-Learning/blob/main/Experiment2/docs/metrics/deployment.json">显存快照及版本</a></div>
+      <strong>模型与校验</strong><div><a href="https://huggingface.co/Qwen/Qwen3-32B-AWQ">Qwen3-32B-AWQ</a>　·　<a href="https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct">Qwen2.5-VL-7B-Instruct</a>　·　<a href="https://github.com/ALLtheTimezyc/Multimodal-Machine-Learning/blob/main/Experiment2/scripts/qwen_files.json">文件清单</a></div>
+      <strong>检索与归档</strong><div><a href="https://github.com/ALLtheTimezyc/Multimodal-Machine-Learning/blob/main/Experiment2/docs/metrics/lite.json">Lite</a>　·　<a href="https://github.com/ALLtheTimezyc/Multimodal-Machine-Learning/blob/main/Experiment2/docs/metrics/pro-vector.json">关闭复核</a>　·　<a href="https://github.com/ALLtheTimezyc/Multimodal-Machine-Learning/blob/main/Experiment2/docs/metrics/pro-3b.json">旧版 3B</a>　·　<a href="https://github.com/ALLtheTimezyc/Multimodal-Machine-Learning/blob/main/Experiment2/docs/metrics/pro.json">新版 Pro</a></div>
+      <strong>原始回答</strong><div><a href="https://github.com/ALLtheTimezyc/Multimodal-Machine-Learning/blob/main/Experiment2/docs/metrics/qa-3b.json">旧版回答</a>　·　<a href="https://github.com/ALLtheTimezyc/Multimodal-Machine-Learning/blob/main/Experiment2/docs/metrics/qa-dual.json">双模型回答</a>　·　<a href="https://github.com/ALLtheTimezyc/Multimodal-Machine-Learning/blob/main/Experiment2/docs/metrics/citation-review.json">逐页复核</a>　·　<a href="https://github.com/ALLtheTimezyc/Multimodal-Machine-Learning/blob/main/Experiment2/scripts/benchmark_qa.py">问题和评分规则</a></div>
+    </div>
+  </div>
+  <div class="section">
+    <h3>网页验收与报告生成</h3>
+    <p style="font-size:10pt">在 <code>frontend</code> 内运行 <code>npm ci</code> 和 <code>node pro-smoke.mjs</code> 检查 Pro 页面。回到仓库根目录运行 <code>node docs/report.mjs</code> 生成报告。需先安装 Chrome。更换问答记录后，应重新核对引用。</p>
+  </div>
+  <div class="bluebox"><b>建议抽查顺序</b>　先读 CLIP 的两份回答，再打开实际引用的第 2 页核对数量级。随后按题目找到目标检测的两份排名，检查为什么两者都命中，召回率却不同。最后在分类记录中搜索 2303.08774，复核 GPT-4 技术报告的主题取舍。</div>
+</section>
+<section class="page" data-section="21　结论与复核">
+  <h2>运行模式选择与结果复核</h2>
+  <p class="lead"><!--summary-->在本次开发集上，两种模式都命中了全部文献题和图片题。Lite 归档正确 45 篇，Pro 正确 45 篇。图文检索的 MRR@5 分别为 0.860 与 0.942。Lite 足以完成六项基础操作。需要带引用的论文回答、图片问答或多篇比较时，可选 Pro。<!--/summary--></p>
+  <div class="section">
+    <h3>逐题观察</h3>
+    <div class="stack" style="margin-top:3mm"><!--observation--><div><strong>检索策略</strong><p>“怎样利用残差连接训练更深的图像分类网络？”<br>Pro BM25 未命中，Pro 默认 第 1 名命中。</p></div><div><strong>运行模式</strong><p>“Which papers address real-time or end-to-end object detection?”<br>Lite 默认 第 1 名命中，Pro 默认 第 4 名命中。</p></div><!--/observation--></div>
+  </div>
+  <div class="note">
+    <h3>何时值得开启重排序</h3>
+    <p><!--decision-->在同一张 H100 上，精排使查询耗时中位数从 41.4 ms 变为 105.1 ms。本次命中率和首个正确结果的排名都未改善。对同类查询可优先试用 <code>--strategy rrf</code>，再以未参与开发的新问题检验这一选择。<!--/decision--></p>
+  </div>
+  <div class="section">
+    <h3>适用范围</h3>
+    <ul class="list">
+      <li><strong>输入质量。</strong> PDF 解析依赖可提取的文字。扫描版需要预先做 OCR，多栏排版和断行也可能影响分块与页面高亮。</li>
+      <li><strong>评价范围。</strong> 课程题目用于开发和评测，不能直接外推至新语料。图像检索与视觉问答均围绕目标类别。复杂动作、多物体关系和长文本推理仍需单独评测。</li>
+      <li><strong>硬件差异。</strong> 两个配置使用不同设备和模型。比较模型效果时可检查逐题排名。测量硬件加速比则需要在两台机器上运行相同模型。</li>
+    </ul>
+  </div>
+  <div class="section smalltext">
+    <h3>数据来源与复核文件</h3>
+    <p>论文来自课程附件列出的 <a href="https://arxiv.org/">arXiv</a> 条目，完整编号保存在 <code>scripts/papers.json</code>。图片使用课程指定的 <a href="https://github.com/ultralytics/assets/releases/download/v0.0.0/coco128.zip">COCO128 原始压缩包</a>。</p>
+    <p style="margin-top:2mm">固定题目和六类参考标签见 <code>scripts/evaluation.json</code>。逐题排名、耗时和分类预测见 <code>docs/metrics/lite.json</code> 与 <code>docs/metrics/pro.json</code>。可用 <code>scripts/benchmark.py</code> 在本地索引上重新计算。</p>
+  </div>
+</section>
+<script>
+const waves = document.querySelector('#waves')
+for(let i=0;i<58;i++){
+  const t=i/57
+  const p = document.createElementNS('http://www.w3.org/2000/svg','path')
+  p.setAttribute('d','M -60 '+(325+131*t)+' C 180 '+(140+330*t)+' 230 '+(240+402*t)+' 478 '+(283+91*t)+' S 738 '+(231-190*t)+' 874 '+(347+104*t))
+  p.setAttribute('opacity',.35+t*.36)
+  waves.appendChild(p)
+}
+for(let i=0;i<38;i++){
+  const t=i/37
+  const p = document.createElementNS('http://www.w3.org/2000/svg','path')
+  p.setAttribute('d','M -46 '+(377+124*t)+' C 185 '+(515-322*t)+' 331 '+(14+98*t)+' 533 '+(319+104*t)+' S 812 '+(293-315*t)+' 904 '+(361-136*t))
+  p.setAttribute('opacity',.35+t*.22)
+  waves.appendChild(p)
+}
+const pages = document.querySelectorAll('.page')
+pages.forEach((page, i)=>{
+  if (!i) return
+  page.id='p'+(i+1)
+  page.insertAdjacentHTML('afterbegin','<header><span><img src="../frontend/public/mark.svg" alt="">Lumen</span><small>'+ page.dataset.section +'</small></header>')
+  page.insertAdjacentHTML('beforeend','<footer><span>实验二　·　本地多模态文献与图像管理助手</span><span><b>'+String(i+1).padStart(2,'0')+'</b> / '+pages.length+'</span></footer>')
+})
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+x-gpu: &single-gpu
+  resources:
+    reservations:
+      devices:
+        - driver: nvidia
+          device_ids: ["${GPU_ID:-0}"]
+          capabilities: [gpu]
+services:
+  lite:
+    profiles: [lite]
+    build:
+      context: .
+      args: {PROFILE: lite}
+    ports: ["127.0.0.1:8765:8765"]
+    volumes: ["./data:/app/data"]
+    environment: {LUMEN_DEVICE: cpu}
+  text:
+    profiles: [pro]
+    build:
+      context: .
+      args: {PROFILE: text}
+    volumes: ["./data/models:/app/data/models:ro"]
+    environment:
+      VLLM_PY: /usr/local/bin/python
+      LUMEN_GPU: "0"
+    command: ["bash", "scripts/h100.sh", "llm"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:18766/health',timeout=5)"]
+      interval: 10s
+      timeout: 8s
+      retries: 60
+    ports: ["127.0.0.1:18765:18765"]
+    shm_size: 4gb
+    deploy: *single-gpu
+  pro:
+    profiles: [pro]
+    build:
+      context: .
+      args: {PROFILE: pro}
+    network_mode: "service:text"
+    depends_on:
+      text:
+        condition: service_healthy
+    volumes: ["./data:/app/data"]
+    environment:
+      LUMEN_GPU: "0"
+      LUMEN_AI_CLASSIFY: "1"
+    command: ["bash", "scripts/h100.sh", "web", "--host", "0.0.0.0"]
+    deploy: *single-gpu

@@ -1,0 +1,189 @@
+{
+  "scope": "逐页复核两次运行中十个单篇回答的核心要点。页码按下载的 PDF 从 1 起算。仅在核心要点正确且引文所在页直接支持它时通过。由本次实验过程复核，未做独立盲评。",
+  "inputs": [
+    "qa-3b.json",
+    "qa-dual.json"
+  ],
+  "records": [
+    {
+      "paper": "1706.03762",
+      "name": "Transformer",
+      "fact": "基础模型有 8 个注意力头",
+      "reference_page": 5,
+      "reference_url": "https://arxiv.org/pdf/1706.03762#page=5",
+      "old_pages": [
+        5
+      ],
+      "new_pages": [
+        5
+      ],
+      "old_supported": true,
+      "new_supported": true,
+      "note": "两份回答的核心要点均可在所引页面核实。"
+    },
+    {
+      "paper": "1810.04805",
+      "name": "BERT",
+      "fact": "随机选择 15% 的子词",
+      "reference_page": 4,
+      "reference_url": "https://arxiv.org/pdf/1810.04805#page=4",
+      "old_pages": [
+        1
+      ],
+      "new_pages": [
+        4
+      ],
+      "old_supported": false,
+      "new_supported": true,
+      "note": "旧回答的数值正确，但 PDF 第 1 页没有给出 15% 这一比例。第 4 页描述了掩码任务。"
+    },
+    {
+      "paper": "1512.03385",
+      "name": "ResNet",
+      "fact": "最深网络为 152 层",
+      "reference_page": 1,
+      "reference_url": "https://arxiv.org/pdf/1512.03385#page=1",
+      "old_pages": [
+        1
+      ],
+      "new_pages": [
+        1
+      ],
+      "old_supported": true,
+      "new_supported": true,
+      "note": "两份回答的核心要点均可在所引页面核实。"
+    },
+    {
+      "paper": "2103.00020",
+      "name": "CLIP",
+      "fact": "4 亿对图像与文本",
+      "reference_page": 2,
+      "reference_url": "https://arxiv.org/pdf/2103.00020#page=2",
+      "old_pages": [
+        2
+      ],
+      "new_pages": [
+        2
+      ],
+      "old_supported": false,
+      "new_supported": true,
+      "note": "旧回答写成 400 亿。原文为 400 million，折合 4 亿，两个回答均引用第 2 页。"
+    },
+    {
+      "paper": "1506.02640",
+      "name": "YOLO",
+      "fact": "基础网络为 45 帧/秒",
+      "reference_page": 1,
+      "reference_url": "https://arxiv.org/pdf/1506.02640#page=1",
+      "old_pages": [
+        1
+      ],
+      "new_pages": [
+        1
+      ],
+      "old_supported": true,
+      "new_supported": true,
+      "note": "两份回答的核心要点均可在所引页面核实。"
+    },
+    {
+      "paper": "1406.2661",
+      "name": "GAN",
+      "fact": "生成模型与判别模型",
+      "reference_page": 1,
+      "reference_url": "https://arxiv.org/pdf/1406.2661#page=1",
+      "old_pages": [
+        1
+      ],
+      "new_pages": [
+        1
+      ],
+      "old_supported": true,
+      "new_supported": true,
+      "note": "两份回答的核心要点均可在所引页面核实。"
+    },
+    {
+      "paper": "2304.02643",
+      "name": "SAM",
+      "fact": "SA-1B 有 1,100 万张图",
+      "reference_page": 7,
+      "reference_url": "https://arxiv.org/pdf/2304.02643#page=7",
+      "old_pages": [
+        7
+      ],
+      "new_pages": [
+        7
+      ],
+      "old_supported": true,
+      "new_supported": true,
+      "note": "两份回答的核心要点均可在所引页面核实。"
+    },
+    {
+      "paper": "1801.01290",
+      "name": "SAC",
+      "fact": "最大化策略熵",
+      "reference_page": 3,
+      "reference_url": "https://arxiv.org/pdf/1801.01290#page=3",
+      "old_pages": [
+        3
+      ],
+      "new_pages": [
+        3
+      ],
+      "old_supported": true,
+      "new_supported": true,
+      "note": "两份回答的核心要点均可在所引页面核实。"
+    },
+    {
+      "paper": "2010.11929",
+      "name": "ViT",
+      "fact": "固定大小的图像块",
+      "reference_page": 3,
+      "reference_url": "https://arxiv.org/pdf/2010.11929#page=3",
+      "old_pages": [
+        3
+      ],
+      "new_pages": [
+        3
+      ],
+      "old_supported": true,
+      "new_supported": true,
+      "note": "两份回答的核心要点均可在所引页面核实。"
+    },
+    {
+      "paper": "1707.06347",
+      "name": "PPO",
+      "fact": "新旧策略的概率比",
+      "reference_page": 3,
+      "reference_url": "https://arxiv.org/pdf/1707.06347#page=3",
+      "old_pages": [
+        3
+      ],
+      "new_pages": [
+        3
+      ],
+      "old_supported": true,
+      "new_supported": true,
+      "note": "两份回答的核心要点均可在所引页面核实。"
+    }
+  ],
+  "comparison": {
+    "papers": [
+      "2006.11239",
+      "2010.02502"
+    ],
+    "scored": false,
+    "review": "旧回答混淆了 DDPM 前向加噪与反向生成，且无正文引用。新回答引用两篇论文，正确描述了 DDPM 的方向，但将 DDIM 构造的非马尔可夫前向过程笼统说成非马尔可夫采样。DDIM 的反向更新在 η=0 时为确定性。",
+    "reference_pages": {
+      "2006.11239": [
+        2
+      ],
+      "2010.02502": [
+        2,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+data/
+.venv/
+.git/
+*.log
+.env
+**/node_modules/
+**/__pycache__/
+.cache/
+.wheels/
+.pytest_cache/
+.ruff_cache/
+docs/
+tmp/
