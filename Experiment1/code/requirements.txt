@@ -1,7 +1,7 @@
-# 实验环境为 Python 3.10.19。使用 GPU 时，可预先按本机 CUDA 版本安装 PyTorch。
+# Python 3.10。CPU 和 CUDA 版 PyTorch 的安装方式见同目录 README。
 torch==2.6.0
 torchvision==0.21.0
-transformers==4.57.0
+transformers==4.57.6
 tokenizers==0.22.2
 huggingface-hub==0.36.2
 numpy==1.26.4

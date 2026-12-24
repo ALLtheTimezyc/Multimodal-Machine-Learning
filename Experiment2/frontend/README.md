@@ -4,7 +4,7 @@ FastAPI 会直接提供 `dist/` 中的静态页面。只使用应用时，无需
 
 ## 修改界面
 
-在项目根目录启动后端，使用默认的本机 8765 端口。另开终端，使用 Node.js 22.12 或更新版本，在 `frontend/` 中执行下列命令。
+在 `Experiment2/` 中运行 `python main.py serve --profile lite` 启动后端，使用默认的本机 8765 端口。另开终端，使用 Node.js 22.12 或更新版本，在 `Experiment2/frontend/` 中执行下列命令。
 
 ```bash
 npm ci --registry=https://registry.npmmirror.com/

@@ -2,15 +2,18 @@
 
 ## 从空目录开始
 
-在项目根目录运行以下命令。示例使用独立的 `data/course` 目录，以免个人资料改变 BM25 的词频统计。需要先按首页说明安装 Lite 依赖及模型。
+从课程仓库根目录执行一次 `cd Experiment2`。以下所有终端均从 `Experiment2/` 开始，先按 [Lite 安装说明](../README.md#快速开始)准备环境与模型。示例使用独立的 `data/course` 目录，以免个人资料改变 BM25 的词频统计。首次在 CPU 上为 178 份资料建索引可能需要数十分钟。
 
 ```bash
 python scripts/download_data.py --root data/course
 python scripts/build_sample.py --root data/course --profile lite
+python main.py stats --root data/course
 python scripts/benchmark.py --root data/course --profile lite --strategy all --out data/course/lite.json
 ```
 
-若样本已经导入默认的 `data`，可以直接运行最后一条命令，去掉 `--root data/course` 并将输出路径改成 `data/lite.json`。运行 Pro 前需要准备对应模型，并用同一批原件构建 Pro 索引。下方命令可先复现不含语言模型复核的结果。完整双模型运行方式见后文。
+确认数量为 50 篇论文、128 张图片，`indexed.lite` 为 178。想在网页中查看这批样本，运行 `python main.py serve --profile lite --root data/course`。若样本已经导入默认的 `data`，且库内没有其他资料，可以直接运行最后一条评测命令，去掉 `--root data/course` 并将输出路径改成 `data/lite.json`。
+
+运行 Pro 前需要准备对应模型，并用同一批原件构建 Pro 索引。下方命令可先复现不含语言模型复核的结果。完整双模型运行方式见后文。
 
 ```bash
 python scripts/build_sample.py --root data/course --profile pro
@@ -141,4 +144,13 @@ python scripts/benchmark_qa.py --port 18765 --archive data/course/.downloads/coc
 
 ### 重新生成报告
 
-脚本读取 `docs/metrics` 中的记录和 `docs/screenshots` 中的截图。需要先在 `frontend` 下执行 `npm ci`，安装 Chrome 或指定 `CHROME_PATH`。在仓库根目录运行 `node docs/report.mjs` 更新结果表格和 PDF。固定案例、部署快照、版本信息与证据复核属于本次运行的分析，更换数据后应逐项核实。
+脚本读取 `docs/metrics` 中的记录和 `docs/screenshots` 中的截图。安装 Chrome 或设置 `CHROME_PATH`，从 `Experiment2/` 执行下列命令，即可生成报告。不需要启动模型服务。
+
+```bash
+cd frontend
+npm ci
+cd ..
+node docs/report.mjs
+```
+
+输出为 `docs/report.html` 和 `docs/report.pdf`。固定案例、部署快照、版本信息与证据复核属于本次运行的分析，更换数据后应逐项核实。

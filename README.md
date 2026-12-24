@@ -4,38 +4,42 @@
 
 | 作业 | 实验报告 | 可直接查看的结果 | 运行指南 |
 | --- | --- | --- | --- |
-| **[一 · 基于 CLIP 的噪声标签检测与纠正](Experiment1/)** | [PDF · 6 页](Experiment1/实验报告.pdf) | [50 条纠正记录](Experiment1/results.csv) · [样例图](Experiment1/examples.png) | [核验 CSV](#核验纠错结果) · [重新推理](#重新运行-clip) |
+| **[一 · 基于 CLIP 的噪声标签检测与纠正](Experiment1/)** | [PDF · 6 页](Experiment1/clip-report.pdf) | [50 条纠正记录](Experiment1/results.csv) · [样例图](Experiment1/examples.png) | [核验 CSV](#核验纠错结果) · [重新推理](#重新运行-clip) |
 | **[二 · Lumen 文献与图像管理助手](Experiment2/)** | [PDF · 22 页](Experiment2/docs/report.pdf) | [界面截图](Experiment2/docs/screenshots/) · [逐题评测](Experiment2/docs/metrics/) | [启动 Lite](#启动-lumen-lite) · [部署 Pro](#单卡-pro) |
 
 [下载整个仓库](https://github.com/ALLtheTimezyc/Multimodal-Machine-Learning/archive/refs/heads/main.zip) · [用自带文件试搜](#用自带文件试搜) · [复现课程样本](#复现课程样本) · [六个命令](#六个课程命令) · [常见问题](#常见问题)
 
 ## 下载与准备
 
-下载 ZIP 后解压，进入同时包含 `Experiment1`、`Experiment2` 和 `main.py` 的文件夹，在这里打开终端。如果习惯用 Git，也可以运行下面两行获取仓库并进入根目录。
+**快速查看**　两份报告可以直接在线阅读。下载仓库后，只用 Python 3 就能[检查作业一的 50 条记录](#核验纠错结果)。体验作业二时，先[启动 Lite](#启动-lumen-lite)，再用随附的两份 PDF 和三张图片试搜，完整课程数据可以稍后再下载。
+
+**获取代码**　下载 ZIP 后解压，进入同时包含 `Experiment1`、`Experiment2` 和 `main.py` 的文件夹。macOS 可直接双击解压。若命令行解压出错，使用 `ditto -x -k Multimodal-Machine-Learning-main.zip .`，文件名按实际下载名称替换。也可以用 Git 获取仓库。
 
 ```bash
 git clone https://github.com/ALLtheTimezyc/Multimodal-Machine-Learning.git
 cd Multimodal-Machine-Learning
 ```
 
-**本页后续命令都从仓库根目录运行。** 根目录的 [main.py](main.py) 调用[作业二的命令行入口](Experiment2/main.py)，文件路径相对于执行命令时所在的目录。两个子目录里的独立指南各自以该子目录为起点。
+**本页命令都从课程仓库根目录运行。** [作业一指南](Experiment1/README.md)从 `Experiment1/` 开始，[作业二指南](Experiment2/README.md)和作业二报告从 `Experiment2/` 开始。请选择一套说明连续执行。根目录的 [main.py](main.py) 调用[作业二入口](Experiment2/main.py)，相对路径以终端当前目录为准。
 
 | 目标 | 需要准备什么 |
 | --- | --- |
-| 核验作业一的提交结果 | Python 3 和课程原始标注 JSON，无需安装依赖 |
-| 重新计算作业一的排名 | 独立的 Python 3.10 环境、原始标注、课程图片和 CLIP 权重，可用 CPU 或 CUDA |
+| 检查作业一 CSV | 只检查格式需要 Python 3。核对原标签另需课程提供的 `experiment_1_infos.json` |
+| 重新计算作业一的排名 | Python 3.10、标注 JSON、`Experiment1_Image.zip` 和 CLIP 权重，可用 CPU 或 CUDA。课程标注和图片包需自行准备 |
 | 在普通电脑运行作业二 | Python 3.11 或 3.12，首次联网安装依赖并下载约 1.7 GB 的检索模型。前端已构建，无需 Node.js、GPU 或 API 密钥 |
 | 复现作业二的生成式问答 | 参考实测配置 Linux、Python 3.11、单张 H100 80 GB，另备 Pro 检索模型和两套 Qwen 权重 |
 
-两份作业使用不同版本的 Transformers。根目录的 [requirements.txt](requirements.txt) 只安装 Lumen Lite 的依赖，重新运行 CLIP 时请使用单独的环境。
+**电脑兼容性**　两份作业的模型推理均在 Apple M2、16 GB 内存、CPU 模式下验证。Windows 和 Linux 的 x86-64 环境通过了依赖解析，未在本次复测中实机运行。Intel 芯片的 Mac 缺少当前 PyTorch 版本的原生安装包，仍可查看报告和核验 CSV。Mac 可用 `uname -m` 检查终端架构，Apple 芯片请使用 `arm64` 的终端和 Python。
+
+两份作业使用不同的 Python 环境。根目录的 [requirements.txt](requirements.txt) 只安装 Lumen Lite 依赖。作业一的 CLIP 推理请使用 [Experiment1/code/requirements.txt](Experiment1/code/requirements.txt)。
 
 ## 作业一 · 找出错标图片
 
 课程给出 441 张图片、97 个类别和 50 条错标的总数。对于每张图，CLIP ViT-L/14@336px 对比原标签和得分最高的其他类别。替代类别领先越多，这张图越值得优先复查。最终按分差从高到低选出 50 张。
 
-[![作业一纠正图录节选，点击查看完整报告](Experiment1/examples.png)](Experiment1/实验报告.pdf)
+[![作业一纠正图录节选，点击查看完整报告](Experiment1/examples.png)](Experiment1/clip-report.pdf)
 
-[报告](Experiment1/实验报告.pdf)第 2 页介绍方法，第 3–4 页比较四组设置与边界样本，第 5–6 页按 [CSV](Experiment1/results.csv) 顺序展示全部图片。单提示、多提示、多视图和视觉近邻融合选中了同一批 50 张图，其中 49 张的建议标签一致。课程未提供逐图真值，这个数字只能说明不同设置之间的一致性。
+[报告](Experiment1/clip-report.pdf)第 2 页介绍方法，第 3–4 页比较四组设置与边界样本，第 5–6 页按 [CSV](Experiment1/results.csv) 顺序展示全部图片。单提示、多提示、多视图和视觉近邻融合选中了同一批 50 张图，其中 49 张的建议标签一致。课程未提供逐图真值，这个数字只能说明不同设置之间的一致性。
 
 ### 核验纠错结果
 
@@ -45,7 +49,21 @@ cd Multimodal-Machine-Learning
 | --- | --- | --- |
 | `n02490219_6536.JPEG` | ground beetle, carabid beetle | marmoset |
 
-在 `Experiment1/` 下新建 `data/`，放入课程提供的 `experiment_1_infos.json`。运行下面的命令，macOS 或 Linux 若只有 `python3`，请用它替换 `python`。
+**只有仓库时**，用 Python 标准库检查表头、50 个不同文件名、非空字段和标签是否有变化。macOS 或 Linux 若只有 `python3`，请用它替换 `python`。
+
+```bash
+python Experiment1/code/verify.py --csv-only Experiment1/results.csv
+```
+
+**有课程标注时**，再运行完整核验。仓库不附带原始标注和图片，请在 `Experiment1/` 下新建 `data/`，按下列结构放置课程文件。仅核验时可以省略图片包。
+
+```text
+Experiment1/
+├── results.csv
+└── data/
+    ├── experiment_1_infos.json
+    └── Experiment1_Image.zip
+```
 
 ```bash
 python Experiment1/code/verify.py Experiment1/data/experiment_1_infos.json Experiment1/results.csv
@@ -58,11 +76,11 @@ python Experiment1/code/verify.py Experiment1/data/experiment_1_infos.json Exper
 <details>
 <summary>展开查看课程图片放置位置、环境命令和输出文件</summary>
 
-把 `Experiment1_Image.zip` 放在标注 JSON 旁边，可以直接读取压缩包。也可以将图片解压到 `Experiment1/data/Experiment1_Image/`，两者都存在时优先读取解压目录。
+程序可以直接读取上方的 ZIP。也可以将图片解压到 `Experiment1/data/Experiment1_Image/`，两者都存在时优先读取解压目录。首次需要联网下载 CLIP，建议预留约 5 GB 空间。一次 M2 CPU 完整复算含下载约用 59 分钟，耗时随网络和机器负载变化。
 
 在新的终端中为作业一创建独立环境。按操作系统选择一组命令。
 
-**macOS / Linux**
+**macOS（Apple 芯片）/ Linux**
 
 ```bash
 python3.10 -m venv Experiment1/.venv
@@ -76,7 +94,7 @@ py -3.10 -m venv Experiment1/.venv
 .\Experiment1\.venv\Scripts\Activate.ps1
 ```
 
-激活后运行以下命令。首次推理会下载指定版本的 CLIP。程序自动选择 CUDA 或 CPU，内存不足时可把 `--batch 8` 改为 `--batch 1`。
+激活后运行以下命令。依赖清单使用 Transformers 4.57.6。程序自动选择 CUDA 或 CPU，内存不足时可把 `--batch 8` 改为 `--batch 1`。Windows 和 Linux 只用 CPU 时，可先按[作业一安装说明](Experiment1/code/README.md#复现实验)安装 CPU 版 PyTorch。
 
 ```bash
 python -m pip install -r Experiment1/code/requirements.txt
@@ -97,7 +115,7 @@ Lumen 提供 **Lite** 和 **Pro** 两种运行模式，均支持网页和命令�
 | **[Lite 轻量模式](#启动-lumen-lite)** | 普通电脑，用 CPU 即可 | 导入论文、导入图片、单篇归档、批量整理、文献检索和以文搜图。可查看命中段落及原文页码，无需 GPU 或 API 密钥。 |
 | **[Pro 高性能模式](#单卡-pro)** | GPU 服务器，实测为单张 H100 80 GB | 包含全部六项功能，另支持带引用的论文问答、多篇论文对比、摘要生成、图片描述和视觉问答。 |
 
-第一次使用时，按下方步骤启动 Lite，再[用仓库自带的两份报告和三张截图试搜](#用自带文件试搜)。
+第一次使用时，按下方步骤启动 Lite，再[用仓库自带的两份报告和三张截图试搜](#用自带文件试搜)。Lite 以 multilingual-e5-small 检索论文，以多语言 CLIP 和 ViT-B/32 匹配文字与图片。SQLite 保存文件信息、段落、页码和向量，NumPy 计算余弦相似度，无需另装数据库服务。
 
 [![Lumen 工作台，展示导入课程样本后的资料库](Experiment2/docs/screenshots/home.png)](Experiment2/docs/screenshots/)
 
@@ -105,7 +123,7 @@ Lumen 提供 **Lite** 和 **Pro** 两种运行模式，均支持网页和命令�
 
 **第一步，创建环境。** 在仓库根目录打开新终端，按操作系统选择一组命令。安装了 Python 3.12 的用户可把下面的 `3.11` 换成 `3.12`。
 
-**macOS / Linux**
+**macOS（Apple 芯片）/ Linux**
 
 ```bash
 python3.11 -m venv Experiment2/.venv
@@ -137,14 +155,14 @@ python main.py doctor --profile lite
 python main.py serve --profile lite
 ```
 
-打开 **[http://127.0.0.1:8765](http://127.0.0.1:8765)**，保持终端运行。按 `Ctrl+C` 停止服务。下次启动只需要重新激活环境、设置设备并运行 `python main.py serve --profile lite`，不必重新安装。macOS 用户也可以在本机双击 [Experiment2/启动 Lite.command](Experiment2/启动%20Lite.command)，脚本会使用上面创建的 `Experiment2/.venv`。
+打开 **[http://127.0.0.1:8765](http://127.0.0.1:8765)**，保持终端运行。按 `Ctrl+C` 停止服务。下次启动只需要重新激活环境、设置设备并运行 `python main.py serve --profile lite`。Apple 芯片 Mac 也可在本机双击 [Experiment2/start-lite.command](Experiment2/start-lite.command)，脚本会使用上面创建的 `Experiment2/.venv`。
 
 ### 用自带文件试搜
 
 **第一次打开时资料库为空。** 这组示例只用仓库自带的文件。完成上面的模型下载后，不用再下载课程图片或论文。
 
-1. 点击右上角 **导入资源 → 上传文件**，把 [作业一报告](Experiment1/实验报告.pdf) 和 [作业二报告](Experiment2/docs/report.pdf) 拖入窗口，点击导入。等到出现“导入完成”。
-2. 从 [Experiment2/docs/screenshots/](Experiment2/docs/screenshots/) 选中 `graph.png`、`gallery.png`、`dark.png`，用相同方式导入。如果从空库开始，现在应该能看到 **2 篇文献和 3 张图片**。
+1. 点击右上角 **导入资源 → 上传文件**，把 [作业一报告](Experiment1/clip-report.pdf) 和 [作业二报告](Experiment2/docs/report.pdf) 依次拖入同一窗口，点击“导入 2 个文件”。等到出现“导入完成”，点击“完成”。
+2. 从 [Experiment2/docs/screenshots/](Experiment2/docs/screenshots/) 选中 `graph.png`、`gallery.png`、`dark.png`，点击“导入 3 个文件”。如果从空库开始，现在应该能看到 **2 篇文献和 3 张图片**。
 3. 打开 **智能搜索**，选择“文献”或“图片”，试试下面的查询。点击文献结果即可跳到命中页，点击图片可放大查看。
 
 | 搜索范围 | 直接输入 | Lite 在这 5 个文件上的首条结果 |
@@ -173,7 +191,9 @@ python Experiment2/scripts/build_sample.py --root Experiment2/data/course --prof
 python main.py stats --root Experiment2/data/course
 ```
 
-第一行下载 [50 篇 arXiv 论文](Experiment2/scripts/papers.json) 和 COCO128 图片。第二行逐篇解析 PDF 并为文献和图片建立索引，首次在 CPU 上运行可能需要几分钟。`--tag` 只给还没有主题的论文填写分类建议，原件留在原处。第三行检查数量。完整导入后，`resources` 应有 `paper = 50` 和 `image = 128`，`indexed.lite` 应为 `178`。
+第一行下载 [50 篇 arXiv 论文](Experiment2/scripts/papers.json) 和 COCO128 图片。第二行逐篇解析 PDF 并建立索引。**首次用 CPU 建完整索引请预留数十分钟**。在 M2、16 GB 内存且同时运行作业一的条件下，一次实测约 24 分钟，下载另计。`--tag` 只给还没有主题的论文填写分类建议，原件留在原处。
+
+第三行检查数量。完整导入后，`resources` 应有 `paper = 50` 和 `image = 128`，`indexed.lite` 应为 `178`。若只想体验检索，可以跳过这一步及完整样本下载，直接[用自带文件试搜](#用自带文件试搜)。
 
 用下面的命令查看课程库。回到默认资料库时，停止当前服务，去掉 `--root Experiment2/data/course` 再启动。macOS 的双击启动脚本会优先打开 8765 端口上已运行的 Lumen，新启动服务时使用默认资料库。
 
@@ -263,7 +283,9 @@ python -m pytest -q
 
 | 遇到的情况 | 处理方法 |
 | --- | --- |
-| 找不到 `main.py` 或依赖文件 | 确认当前目录能同时看到 `Experiment1/` 和 `Experiment2/`。执行 `python --version` 核对环境。 |
+| 找不到 `main.py` 或依赖文件 | 按本页操作时在课程根目录使用 `requirements.txt`。按作业二报告第 9 页操作时先 `cd Experiment2`，使用 `requirements-lite.txt`。 |
+| 作业一找不到标注或图片 | 先用 `--csv-only` 检查格式。需要核对标签或重新推理时，请按[数据目录示例](#核验纠错结果)放置课程文件，确认图片目录没有重复嵌套。 |
+| pip 找不到 torch 的安装包 | 执行 `python -c "import platform,sys; print(sys.version,platform.machine())"`。作业一推理使用 Python 3.10，Lite 使用 3.11 或 3.12。Apple 芯片 Mac 应显示 `arm64`，Intel Mac 请换用支持的机器运行模型。 |
 | PowerShell 无法激活环境 | 可以直接把激活步骤之后的 `python` 换成 `.\Experiment2\.venv\Scripts\python.exe`，作业一则换用 `Experiment1` 下的对应路径。 |
 | 下载慢或中断 | 安装依赖时可在 `pip install` 命令末尾加 `-i https://pypi.tuna.tsinghua.edu.cn/simple`。Lite 模型默认先尝试 ModelScope，网络恢复后重新执行 `setup`。课程样本下载中断时重跑同一条 `download_data` 命令。 |
 | 端口 8765 已被占用 | 运行 `python main.py serve --profile lite --port 8766`，改为打开 [127.0.0.1:8766](http://127.0.0.1:8766)。使用课程库时记得加上相同的 `--root`。 |

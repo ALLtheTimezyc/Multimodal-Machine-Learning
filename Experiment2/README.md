@@ -13,11 +13,19 @@ Lumen 提供 **Lite** 和 **Pro** 两种运行模式，均支持网页和命令�
 
 ## 快速开始
 
-以下步骤用于启动 Lite。下载或克隆本仓库后，在 `Experiment2/` 目录打开终端。推荐 Python 3.11 或 3.12。仓库提供已构建的 [Web 界面](frontend/dist/)，直接运行无需 Node.js。模型和课程数据需要另行下载。
+**本页及报告里的命令都从 `Experiment2/` 运行。** 如果终端位于课程仓库根目录，先执行一次下方命令。看到 `requirements-lite.txt`、`scripts/` 和 `docs/` 后即可继续。若一直使用[课程首页](../README.md#启动-lumen-lite)，请按首页的路径运行。
+
+```bash
+cd Experiment2
+```
+
+Lite 使用 Python 3.11 或 3.12。Apple 芯片 Mac 已在 M2、16 GB 内存、CPU 环境实测。Windows 和 Linux 的 x86-64 依赖解析通过。Intel Mac 缺少匹配当前版本的 PyTorch 安装包。Mac 可用 `uname -m` 确认终端架构为 `arm64`。
+
+仓库提供已构建的 [Web 界面](frontend/dist/)，使用时无需 Node.js。首次需联网下载模型。可先用仓库自带文件检索，完整课程数据按需下载。
 
 ### 1. 创建独立环境
 
-**macOS / Linux**
+**macOS（Apple 芯片）/ Linux**
 
 ```bash
 python3.11 -m venv .venv
@@ -50,13 +58,13 @@ python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/
 ```bash
 python -m pip install -r requirements-lite.txt
 python main.py setup --profile lite
-python main.py doctor
-python main.py serve
+python main.py doctor --profile lite
+python main.py serve --profile lite
 ```
 
 打开 **[http://127.0.0.1:8765](http://127.0.0.1:8765)**，使用导入功能添加可提取文字的 PDF 或图片。启动服务的终端需要保持运行，按 Ctrl+C 停止。若只想检索文献，`setup` 可增加 `--only text`。其他模型会在首次使用时按需加载。
 
-在 Mac 上完成首次安装后，可双击 [启动 Lite.command](启动%20Lite.command)。如果下载后缺少执行权限，先在项目根目录运行一次 `chmod +x "启动 Lite.command"`。脚本使用项目的 `.venv`，默认选择 CPU。如果 8765 端口已有 Lumen 服务，会直接打开现有页面。
+如果 8765 已被占用，改用 `python main.py serve --profile lite --port 8766`，打开 [127.0.0.1:8766](http://127.0.0.1:8766)。Apple 芯片 Mac 完成首次安装后也可双击 [start-lite.command](start-lite.command)。缺少执行权限时，在 `Experiment2/` 中运行一次 `chmod +x start-lite.command`。脚本使用这里的 `.venv`，默认选择 CPU。如果 8765 端口已有 Lumen 服务，会直接打开现有页面。
 
 <details>
 <summary>国内镜像、离线运行与缓存位置</summary>
@@ -75,14 +83,23 @@ python main.py setup --profile lite
 
 </details>
 
-### 3. 用课程样本复现界面
+### 3. 先用仓库自带的文件试搜
 
-在已激活环境的新终端中执行。下载脚本获取 [50 篇论文](scripts/papers.json) 和 COCO128 的 128 张图片，重复运行会跳过已验证的文件。
+选择“导入资源 → 上传文件”，先导入[作业一报告](../Experiment1/clip-report.pdf)和[本实验报告](docs/report.pdf)，再导入 [graph.png](docs/screenshots/graph.png)、[gallery.png](docs/screenshots/gallery.png)、[dark.png](docs/screenshots/dark.png)。从空库开始应看到 2 篇文献、3 张图片。
+
+在“智能搜索”里，选“文献”搜索“论文检索的 Recall@5”，点首条结果应打开本报告第 10 页。选“图片”搜索“彩色圆点和连线”，首图应为 `graph.png`。更多例子见[课程首页的试搜表](../README.md#用自带文件试搜)。
+
+### 4. 用课程样本复现界面
+
+以下步骤可选。按 `Ctrl+C` 停止网页服务，在同一个已激活环境中执行。下载脚本获取 [50 篇论文](scripts/papers.json) 和 COCO128 的 128 张图片。首次 CPU 建索引可能需要数十分钟，M2 上一次实测约 24 分钟，下载另计。
+
+若已导入上一步的示例文件，建议直接使用[独立的课程库](docs/benchmark.md#从空目录开始)复现实验。以下命令使用默认库，适合从空库开始。
 
 ```bash
 python main.py download_data
 python scripts/build_sample.py --profile lite --tag
 python main.py stats
+python main.py serve --profile lite
 ```
 
 成功导入后，`stats` 的 `resources` 应包含 50 篇论文和 128 张图片，`indexed.lite` 应为 178。刷新网页即可查看。若已有其他资料，总数会相应变化。`--tag` 只为主题为空的论文填写建议分类，原文件留在原处。
@@ -324,7 +341,7 @@ python -m pytest -q
 
 本机与服务器各通过 44 项自动化测试。测试使用临时 PDF、图片和 SQLite 数据库，以离线替身验证检索流程、HTTP 和 CLI 行为、路径限制、重名保护及撤销。真实模型的质量另由上面的基准实验评估。
 
-修改前端需要 Node.js 22.12 或更新版本。先在项目根目录启动 `python main.py serve`，再从另一个终端执行以下命令。
+修改前端需要 Node.js 22.12 或更新版本。先在 `Experiment2/` 启动 `python main.py serve --profile lite`，再从另一个终端的 `Experiment2/` 目录执行以下命令。
 
 ```bash
 cd frontend
@@ -334,7 +351,7 @@ npm run build
 npm run smoke
 ```
 
-浏览器检查需要本地 Chrome 或 Chromium。热更新开发、截图和自定义检查方式见 [前端说明](frontend/README.md)。从项目根目录运行 `node docs/report.mjs` 可使用现有评测数据与运行截图重新生成报告。
+浏览器检查需要本地 Chrome 或 Chromium。热更新开发、截图和自定义检查方式见[前端说明](frontend/README.md)。若当前在 `frontend/`，执行 `cd ..` 返回 `Experiment2/`，再运行 `node docs/report.mjs`，即可使用现有评测数据与运行截图重新生成报告。
 
 ## 数据与模型来源
 

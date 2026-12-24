@@ -1,4 +1,4 @@
-// Requires npm ci in frontend/ and Chrome or Chromium. Run node docs/report.mjs from repo root.
+// Requires npm ci in Experiment2/frontend/ and Chrome or Chromium. Run node docs/report.mjs in Experiment2/.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'

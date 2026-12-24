@@ -12,16 +12,25 @@
 
 ## 复现实验
 
-在解压后的作业根目录运行下列命令。使用 Python 3.10，实测环境为 Python 3.10.19、PyTorch 2.6.0+cu124、Transformers 4.57.0、NVIDIA H100。仅做推理，不需要训练。
+**运行位置为 `Experiment1/`**。从课程仓库根目录执行一次 `cd Experiment1`，确认当前目录下有 `code/` 和 `results.csv`。若只想[检查提交表格](../README.md#检查结果和准备数据)，无需安装模型依赖。
 
-1. 新建 `data/`，将原始标注 `experiment_1_infos.json` 和 `Experiment1_Image.zip` 放入其中。也可用 `data/Experiment1_Image/` 下的原图代替压缩包。若两者都存在，优先读目录。数据和模型权重不随作业提交。
-2. 安装依赖并运行推理。已有兼容环境可以跳过安装。显存较小时，可将 `--batch 8` 改为 `--batch 1`。无 GPU 时可用 `--device cpu`。
+1. 新建 `data/`，将课程文件 `experiment_1_infos.json` 和 `Experiment1_Image.zip` 放入其中。也可用 `data/Experiment1_Image/` 下的原图代替压缩包。若两者都存在，优先读目录。仓库不含上述原件或模型权重。
+2. 新建并激活 Python 3.10 环境。Apple 芯片 Mac 和 Linux 使用 `python3.10 -m venv .venv` 后运行 `source .venv/bin/activate`。Windows PowerShell 使用 `py -3.10 -m venv .venv` 后运行 `.\.venv\Scripts\Activate.ps1`。Intel Mac 缺少适用的 PyTorch 安装包，可直接执行前面的 CSV 检查。
+3. 本次复现使用 PyTorch 2.6.0 和 Transformers 4.57.6。仅在 Windows 或 Linux 且只用 CPU 时，可先安装下面的 CPU 版 PyTorch，减少下载量。Apple 芯片 Mac 跳过此步。使用 NVIDIA GPU 时可按本机 CUDA 版本预装对应的 PyTorch 和 torchvision。
 
 ```bash
-python -m pip install -i https://pypi.tuna.tsinghua.edu.cn/simple -r code/requirements.txt
-HF_ENDPOINT=https://hf-mirror.com python code/detect.py --data data --out output --batch 8 --save-features
+python -m pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+```
+
+随后安装其余依赖，执行推理和核验。程序自动选择 CUDA 或 CPU，也可指定 `--device cpu`。内存不足时把 `--batch 8` 改为 `--batch 1`。
+
+```bash
+python -m pip install -r code/requirements.txt
+python code/detect.py --data data --out output --batch 8 --save-features
 python code/verify.py data/experiment_1_infos.json output/results.csv
 ```
+
+网络较慢时，安装依赖可在 `pip install` 命令末尾添加 `-i https://pypi.tuna.tsinghua.edu.cn/simple`。模型下载可在启动 Python 前设置 `export HF_ENDPOINT=https://hf-mirror.com`，PowerShell 使用 `$env:HF_ENDPOINT = "https://hf-mirror.com"`。
 
 默认模型为 [OpenAI CLIP ViT-L/14@336px](https://huggingface.co/openai/clip-vit-large-patch14-336)，版本 `ce19dc912ca5cd21c8a653c79e251e808ccabcd1`。如已有该模型的完整本地副本，可通过 `--model` 指定包含配置、分词器和权重的目录，离线执行同一实验。
 
@@ -33,7 +42,7 @@ python code/detect.py --data data --model models --out output --save-features
 
 - `encode.py` 检查标注和图像能否逐一对应。图像使用中心裁剪、等比例补边及各自的水平翻转，类别采用 6 条英文提示。文件名仅用于定位图像和写入结果。
 - `detect.py` 计算图文余弦相似度，并用其他图像的视觉相似度辅助排序。默认近邻权重为 0.15，按实验给出的噪声数选取前 50 张。相同分数按输入顺序排序。
-- `verify.py` 仅依赖 Python 标准库。它检查列名、行数和文件名唯一性，逐行核对 `wrong_label` 是否与原标注一致，并确认 `true_label` 在词表中且不同于原标注。它不判断预测是否正确。
+- `verify.py` 仅依赖 Python 标准库。`--csv-only` 仅检查表格内部一致性。提供 JSON 后，脚本还会逐行核对 `wrong_label` 与原标注，并确认 `true_label` 在词表中。两种检查均无法判定建议标签的真实准确率。
 
 程序将纠正名单写入 `output/results.csv`。统计文件集中在 `output/diagnostics/`。
 
