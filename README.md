@@ -76,7 +76,7 @@ python Experiment1/code/verify.py Experiment1/data/experiment_1_infos.json Exper
 <details>
 <summary>展开查看课程图片放置位置、环境命令和输出文件</summary>
 
-程序可以直接读取上方的 ZIP。也可以将图片解压到 `Experiment1/data/Experiment1_Image/`，两者都存在时优先读取解压目录。首次需要联网下载 CLIP，建议预留约 5 GB 空间。一次 M2 CPU 完整复算含下载约用 59 分钟，耗时随网络和机器负载变化。
+程序可以直接读取上方的 ZIP。也可以将图片解压到 `Experiment1/data/Experiment1_Image/`，两者都存在时优先读取解压目录。首次需要联网下载 CLIP，建议预留约 5 GB 空间。在 M2 上用 CPU 完整复算两次，含权重下载分别约用 59 和 49 分钟。两次生成的 CSV 均与提交版逐字节相同。
 
 在新的终端中为作业一创建独立环境。按操作系统选择一组命令。
 

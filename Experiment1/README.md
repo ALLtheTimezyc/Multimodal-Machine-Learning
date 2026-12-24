@@ -28,6 +28,6 @@ python code/verify.py data/experiment_1_infos.json results.csv
 
 **完整推理**　课程标注和图片包均需自行准备。将 `Experiment1_Image.zip` 与 JSON 放在同一目录。也可以解压为 `data/Experiment1_Image/`。按[复现实验说明](code/README.md#复现实验)在独立的 Python 3.10 环境中执行推理。输出写至 `output/results.csv`，提交版保持不变。
 
-首次运行需要下载 CLIP 权重。在一台 Apple M2、16 GB 内存的电脑上，用 CPU 从下载到生成结果约用 59 分钟。若只核对提交内容，前两个检查均无需权重或 GPU。
+首次运行需要下载 CLIP 权重。在一台 Apple M2、16 GB 内存的电脑上，使用 Transformers 4.57.6 和 CPU 从下载到生成结果约用 49 分钟，生成的 CSV 与提交版逐字节一致。若只核对提交内容，前两个检查均无需权重或 GPU。
 
 [返回课程首页](../README.md)

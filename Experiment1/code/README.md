@@ -44,7 +44,13 @@ python code/detect.py --data data --model models --out output --save-features
 - `detect.py` 计算图文余弦相似度，并用其他图像的视觉相似度辅助排序。默认近邻权重为 0.15，按实验给出的噪声数选取前 50 张。相同分数按输入顺序排序。
 - `verify.py` 仅依赖 Python 标准库。`--csv-only` 仅检查表格内部一致性。提供 JSON 后，脚本还会逐行核对 `wrong_label` 与原标注，并确认 `true_label` 在词表中。两种检查均无法判定建议标签的真实准确率。
 
-程序将纠正名单写入 `output/results.csv`。统计文件集中在 `output/diagnostics/`。
+程序将纠正名单写入 `output/results.csv`。在 Apple M2 上使用 Python 3.10.22、PyTorch 2.6.0 与 Transformers 4.57.6 复算后，50 条记录的顺序和标签均与原始 H100 实验一致。要检查两个文件的字节是否相同，运行下方命令。遇到差异时，可先检查文件换行符，再对照排名与类别。
+
+```bash
+python -c "import filecmp; print(filecmp.cmp('results.csv', 'output/results.csv', shallow=False))"
+```
+
+统计文件集中在 `output/diagnostics/`。
 
 | 文件 | 用途 |
 | --- | --- |
